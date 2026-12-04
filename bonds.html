@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Government and top-rated corporate bonds — snapshot yields and bond returns calculator. 4 Dec 2026.">
+<link rel="icon" href="data:,">
+<title>Bonds | Namma Stocks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&family=Gilda+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/hero.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to dashboard</a>
+<!-- Static snapshot of the Stocks Gold Silver Dashboard — Fri 4 Dec 2026, 11:23 AM IST. Prices do not update live; entries are not saved to a server. -->
+<nav class="top" id="top" aria-label="Dashboard sections">
+  <a href="index.html" class="brand" style="text-decoration:none;color:var(--ink)">Namma Stocks</a>
+  <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu">☰ Menu</button>
+  <a href="stocks.html">Stocks</a><a href="gold-silver.html">Gold & Silver</a><a href="bonds.html" class="on" aria-current="page">Bonds</a><a href="fd.html">FD</a><a href="ipos.html">IPOs</a><a href="nifty.html">Nifty 50</a><a href="sip.html">SIP</a><a href="swp.html">SWP</a><a href="portfolio.html">Portfolio</a><a href="watchlist.html">Watchlist</a><a href="news.html">News</a><a href="tax.html">Tax</a>
+  <div class="menu-panel" id="menuPanel" hidden>
+    <a href="index.html">Home</a><a href="stocks.html">Stocks</a><a href="gold-silver.html">Gold & Silver</a><a href="bonds.html" class="on" aria-current="page">Bonds</a><a href="fd.html">FD</a><a href="ipos.html">IPOs</a><a href="nifty.html">Nifty 50</a><a href="sip.html">SIP</a><a href="swp.html">SWP</a><a href="portfolio.html">Portfolio</a><a href="watchlist.html">Watchlist</a><a href="news.html">News</a><a href="tax.html">Tax</a>
+  </div>
+</nav>
+<main id="main">
+<section id="bonds">
+  <div class="sec-head"><div><h2>Bonds</h2><p>Government and top-rated corporate bonds — snapshot yields, 4 Dec 2026.</p></div></div>
+  <div class="card"><div class="table-wrap"><table>
+    <thead><tr><th>Bond</th><th>Coupon</th><th>Yield</th><th>Maturity</th><th>Rating</th></tr></thead>
+    <tbody>
+      <tr><td><b>10Y G-Sec (GOI)</b></td><td>7.10%</td><td><b>7.23%</b></td><td>2035</td><td>Sovereign</td></tr>
+      <tr><td><b>5Y G-Sec (GOI)</b></td><td>6.85%</td><td><b>6.92%</b></td><td>2030</td><td>Sovereign</td></tr>
+      <tr><td><b>SDL — Tamil Nadu 10Y</b></td><td>—</td><td><b>7.45%</b></td><td>2035</td><td>State Govt</td></tr>
+      <tr><td><b>NHAI Bonds</b></td><td>7.40%</td><td><b>7.38%</b></td><td>2032</td><td>AAA</td></tr>
+      <tr><td><b>REC Ltd Bonds</b></td><td>7.35%</td><td><b>7.30%</b></td><td>2031</td><td>AAA</td></tr>
+    </tbody></table></div></div>
+  <div class="card" style="margin-top:14px">
+    <h3 style="font-family:'Gilda Display',serif;font-weight:400;font-size:22px">Bond returns calculator</h3>
+    <div class="grid g3" style="margin-top:10px">
+      <div><label for="bAmt">Amount invested ₹</label><input id="bAmt" type="number" value="100000" step="5000"></div>
+      <div><label for="bYield">Yield % / year</label><input id="bYield" type="number" value="7.23" step="0.05"></div>
+      <div><label for="bYrs">Years held</label><input id="bYrs" type="number" value="10" min="1" max="30"></div>
+    </div>
+    <p style="margin:14px 0 0">Interest earned <b id="bInt">₹72,300</b> · Maturity value <b id="bMat" class="out" style="font-size:24px">₹1,72,300</b> <span class="small">(simple coupon view — paid out yearly)</span></p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="footer-grid">
+    <div>
+      <b>Stocks · Gold · Silver Dashboard</b>
+      <p>Nifty 50, gold, silver, bonds and FD — every number that matters, in one calm place.</p>
+      <p class="small">Snapshot: Fri 4 Dec 2026, 11:23 AM IST · Prices are fixed in this file and do not update live.</p>
+    </div>
+    <div>
+      <b>Explore</b>
+      <p><a href="stocks.html">All Stocks</a> · <a href="gold-silver.html">Gold &amp; Silver</a> · <a href="bonds.html">Bonds</a> · <a href="fd.html">FD</a><br>
+      <a href="sip.html">SIP</a> · <a href="swp.html">SWP</a> · <a href="portfolio.html">Portfolio</a> · <a href="watchlist.html">Watchlist</a> · <a href="news.html">News</a></p>
+    </div>
+    <div>
+      <b>Good to know</b>
+      <p class="small">Calculators run in your browser for illustration only. This page does not fetch live data, save your entries, or place orders. Verify prices on NSE / your broker before investing. Mutual funds are market-linked — returns are not guaranteed.</p>
+    </div>
+  </div>
+  <p class="small" style="margin-top:18px">Made for personal reference · MIT License · <a href="README.md">README</a> · <a href="#top">Back to top ↑</a></p>
+</footer>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/portfolio.js"></script>
+</body>
+</html>

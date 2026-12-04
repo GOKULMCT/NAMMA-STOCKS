@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Set a target on any stock — the snapshot price is checked against it right here.">
+<link rel="icon" href="data:,">
+<title>Watchlist & Price Alerts | Namma Stocks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&family=Gilda+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/hero.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to dashboard</a>
+<!-- Static snapshot of the Stocks Gold Silver Dashboard — Fri 4 Dec 2026, 11:23 AM IST. Prices do not update live; entries are not saved to a server. -->
+<nav class="top" id="top" aria-label="Dashboard sections">
+  <a href="index.html" class="brand" style="text-decoration:none;color:var(--ink)">Namma Stocks</a>
+  <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu">☰ Menu</button>
+  <a href="stocks.html">Stocks</a><a href="gold-silver.html">Gold & Silver</a><a href="bonds.html">Bonds</a><a href="fd.html">FD</a><a href="ipos.html">IPOs</a><a href="nifty.html">Nifty 50</a><a href="sip.html">SIP</a><a href="swp.html">SWP</a><a href="portfolio.html">Portfolio</a><a href="watchlist.html" class="on" aria-current="page">Watchlist</a><a href="news.html">News</a><a href="tax.html">Tax</a>
+  <div class="menu-panel" id="menuPanel" hidden>
+    <a href="index.html">Home</a><a href="stocks.html">Stocks</a><a href="gold-silver.html">Gold & Silver</a><a href="bonds.html">Bonds</a><a href="fd.html">FD</a><a href="ipos.html">IPOs</a><a href="nifty.html">Nifty 50</a><a href="sip.html">SIP</a><a href="swp.html">SWP</a><a href="portfolio.html">Portfolio</a><a href="watchlist.html" class="on" aria-current="page">Watchlist</a><a href="news.html">News</a><a href="tax.html">Tax</a>
+  </div>
+</nav>
+<main id="main">
+<section id="watchlist">
+  <div class="sec-head"><div><h2>Watchlist &amp; Price Alerts</h2><p>Set a target on any stock — the snapshot price is checked against it right here.</p></div></div>
+  <div class="card"><div class="table-wrap"><table>
+    <thead><tr><th>Stock</th><th>Snapshot ₹</th><th>Change</th><th>Your target ₹</th><th>Alert status</th></tr></thead>
+    <tbody id="watchBody"></tbody>
+  </table></div>
+  <p class="small">This static copy checks targets against the 4 Dec 2026 snapshot only — it cannot watch live prices after you close it.</p></div>
+</section>
+</main>
+<footer>
+  <div class="footer-grid">
+    <div>
+      <b>Stocks · Gold · Silver Dashboard</b>
+      <p>Nifty 50, gold, silver, bonds and FD — every number that matters, in one calm place.</p>
+      <p class="small">Snapshot: Fri 4 Dec 2026, 11:23 AM IST · Prices are fixed in this file and do not update live.</p>
+    </div>
+    <div>
+      <b>Explore</b>
+      <p><a href="stocks.html">All Stocks</a> · <a href="gold-silver.html">Gold &amp; Silver</a> · <a href="bonds.html">Bonds</a> · <a href="fd.html">FD</a><br>
+      <a href="sip.html">SIP</a> · <a href="swp.html">SWP</a> · <a href="portfolio.html">Portfolio</a> · <a href="watchlist.html">Watchlist</a> · <a href="news.html">News</a></p>
+    </div>
+    <div>
+      <b>Good to know</b>
+      <p class="small">Calculators run in your browser for illustration only. This page does not fetch live data, save your entries, or place orders. Verify prices on NSE / your broker before investing. Mutual funds are market-linked — returns are not guaranteed.</p>
+    </div>
+  </div>
+  <p class="small" style="margin-top:18px">Made for personal reference · MIT License · <a href="README.md">README</a> · <a href="#top">Back to top ↑</a></p>
+</footer>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/portfolio.js"></script>
+</body>
+</html>

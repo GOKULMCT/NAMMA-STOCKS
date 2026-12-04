@@ -1,6 +1,6 @@
 # Stocks · Gold · Silver Dashboard
 
-A neat, clean, single-page dashboard for Indian markets — **197 Indian stocks (Nifty 50 + Nifty Next 50 + Nifty Midcap 100), gold & silver per gram, bonds, FD, IPOs, SIP, SWP, portfolio, watchlist, news, FII/DII, dividends and tax summary** — in one calm place. No account, no sign-in, no build step.
+A neat, clean, multi-page dashboard for Indian markets — **197 Indian stocks (Nifty 50 + Nifty Next 50 + Nifty Midcap 100), gold & silver per gram, bonds, FD, IPOs, SIP, SWP, portfolio, watchlist, news, FII/DII, dividends and tax summary** — one page per tool, with a ☰ Menu on every page. No account, no sign-in, no build step.
 
 > **Snapshot:** all prices in this repo are a **static snapshot of Fri 4 Dec 2026, 11:23 AM IST**. This copy does **not** fetch live data and does **not** save your entries to a server. See [Data sources & limitations](#data-sources--limitations).
 
@@ -12,24 +12,23 @@ A neat, clean, single-page dashboard for Indian markets — **197 Indian stocks 
 
 A personal-reference dashboard, built in the Krung Travel cinematic style — a three-slide hero (market / gold & silver / steady growth), drifting clouds, a thumbnail rail and a planner bar — with the full finance dashboard underneath.
 
-Open `index.html` and you get:
+Open `index.html` and you get the Home page only — hero, Today at a glance, and 12 feature cards. Tap the ☰ Menu (or a card) to open one tool on its own page:
 
-| Section | What you get |
+| Page | What you get |
 |---|---|
-| **Today at a glance** | Nifty 50, Gold 24K/g, Silver/g, 10-yr G-Sec yield, best FD rate |
-| **Everything in one place** | 12 feature cards linking to every tool on the page |
-| **All Stocks — 197 stocks** | 197 stocks (Nifty 50 + Next 50 + Midcap 100), search / sort / gainers-losers filter + stock screener |
-| **Gold & Silver** | Per-gram 24K, 22K, silver + grams calculator (8 g / 10 g / 1 kg) |
-| **Bonds** | G-Sec yields + bond returns calculator |
-| **Fixed Deposits** | Bank FD rate table + maturity calculator (quarterly compounding) |
-| **IPOs** | December 2026 IPO board with price bands |
-| **Nifty 50 Overview** | Intraday path, day range, sector movers |
-| **SIP Calculator & Tracker** | e.g. ₹1,000/month × 30 yrs @ 12% ≈ ₹35 lakh, with milestones |
-| **SWP Calculator** | How long a lump sum lasts at a monthly withdrawal |
-| **Portfolio Holdings** | Add what you bought — e.g. IOCL shares — invested vs current value |
-| **Watchlist & Price Alerts** | Set a target price, check it against the snapshot |
-| **Market News** | Morning stories, FII/DII flows, dividend calendar |
-| **Tax Summary** | Short- vs long-term gains, estimated tax |
+| **index.html — Home** | Hero (3 slides), Today at a glance, 12 feature cards linking to every page |
+| **stocks.html — All Stocks** | 197 stocks (Nifty 50 + Next 50 + Midcap 100), search / sort / gainers-losers filter + stock screener + interactive 30-day charts (touch a chart to inspect any day) |
+| **gold-silver.html — Gold & Silver** | Per-gram 24K, 22K, silver + grams calculator (8 g / 10 g / 1 kg) + 30-day gold chart |
+| **bonds.html — Bonds** | G-Sec yields + bond returns calculator |
+| **fd.html — Fixed Deposits** | Bank FD rate table + maturity calculator (quarterly compounding) |
+| **ipos.html — IPOs** | December 2026 IPO board with price bands |
+| **nifty.html — Nifty 50 Overview** | Intraday path, day range, sector movers |
+| **sip.html — SIP Calculator & Tracker** | e.g. ₹1,000/month × 30 yrs @ 12% ≈ ₹35 lakh, with milestones |
+| **swp.html — SWP Calculator** | How long a lump sum lasts at a monthly withdrawal |
+| **portfolio.html — Portfolio Holdings** | Add what you bought — e.g. IOCL shares — invested vs current value |
+| **watchlist.html — Watchlist & Price Alerts** | Set a target price, check it against the snapshot |
+| **news.html — Market News** | Morning stories, FII/DII flows, dividend calendar |
+| **tax.html — Tax Summary** | Short- vs long-term gains, estimated tax (reads the holdings saved on the Portfolio page) |
 
 ## How to run locally
 
@@ -65,15 +64,27 @@ python3 -m http.server 8000
 
 ```
 stocks-gold-silver-dashboard/
-├── index.html          # Page structure — hero + all sections + footer
+├── index.html          # Home — hero + Today at a glance + feature cards
+├── stocks.html         # All Stocks — 197 stocks, screener, detail chart
+├── gold-silver.html    # Gold & Silver — per-gram rates, calculator, chart
+├── bonds.html          # Bonds — yields + returns calculator
+├── fd.html             # Fixed Deposits — rates + maturity calculator
+├── ipos.html           # IPOs — December 2026 board
+├── nifty.html          # Nifty 50 Overview — intraday path, sector movers
+├── sip.html            # SIP calculator + tracker
+├── swp.html            # SWP calculator
+├── portfolio.html      # Portfolio holdings (saved in your browser)
+├── watchlist.html      # Watchlist & price alerts
+├── news.html           # Market news, FII/DII, dividend calendar
+├── tax.html            # Tax summary (reads saved portfolio holdings)
 ├── css/
 │   ├── theme.css       # Colours, dark mode, cards, tables, buttons
-│   ├── style.css       # Nav, calculators, features, footer, mobile
+│   ├── style.css       # Nav, menu, calculators, features, footer, mobile
 │   └── hero.css        # Hero slides, clouds, live block, rail, search bar
 ├── js/
 │   ├── data.js         # Snapshot data: 50 Nifty stocks + IOC + 47 Nifty Next 50 + 99 Nifty Midcap 100 = 197 stocks
-│   ├── app.js          # Hero, planner, metal / bond / FD / SIP / SWP calculators
-│   ├── charts.js       # All-stocks table + stock screener
+│   ├── app.js          # Hero, planner, metal / bond / FD / SIP / SWP calculators, menu
+│   ├── charts.js       # All-stocks table + stock screener + interactive charts
 │   └── portfolio.js    # Portfolio, tax summary, watchlist & price alerts
 ├── assets/
 │   ├── images/         # hero-market.webp, hero-gold.webp, hero-growth.webp

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Stocks Gold Silver Dashboard — Nifty 50 stocks, gold & silver per gram, bonds, FD, IPOs, SIP, SWP, portfolio, watchlist, news, FII/DII, dividends and tax summary. Static snapshot of Fri 4 Dec 2026, 11:23 AM IST.">
+<meta name="description" content="Nifty 50, gold & silver per gram, bonds, FD, IPOs, SIP, SWP, portfolio, watchlist, news and tax — static snapshot of Fri 4 Dec 2026, 11:23 AM IST.">
 <link rel="icon" href="data:,">
-<title>Stocks · Gold · Silver Dashboard — Snapshot 4 Dec 2026</title>
+<title>Namma Stocks — Stocks, Gold & Silver Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&family=Gilda+Display&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/theme.css">
@@ -14,11 +14,10 @@
 <link rel="stylesheet" href="css/hero.css">
 </head>
 <body>
-<a href="#overview" class="skip-link">Skip to dashboard</a>
+<a href="#main" class="skip-link">Skip to dashboard</a>
 <!-- Static snapshot of the Stocks Gold Silver Dashboard — Fri 4 Dec 2026, 11:23 AM IST. Prices do not update live; entries are not saved to a server. -->
-
 <!-- HERO -->
-<header class="hero" id="top" data-page="home">
+<header class="hero" id="top">
   <div class="slide active" data-slide="0">
     <img src="assets/images/hero-market.webp" alt="Mumbai skyline and sea link at sunset with a rising market line">
     <div class="hero-title">Welcome to your market</div>
@@ -37,9 +36,9 @@
   <div class="clouds"></div>
 
   <div class="liveblock" aria-label="Snapshot prices">
-    <a href="#stocks"><div class="k">Nifty 50</div><div class="v">26,178.70</div><div class="up" style="font-weight:700;font-size:13px">▲ 0.32% today</div></a>
-    <a href="#metals"><div class="k">Gold 24K / g</div><div class="v">₹13,120</div><div class="up" style="font-weight:700;font-size:13px">▲ 0.4% today</div></a>
-    <a href="#metals"><div class="k">Silver / g</div><div class="v">₹162.38</div><div class="down" style="font-weight:700;font-size:13px">▼ 1.2% today</div></a>
+    <a href="stocks.html"><div class="k">Nifty 50</div><div class="v">26,178.70</div><div class="up" style="font-weight:700;font-size:13px">▲ 0.32% today</div></a>
+    <a href="gold-silver.html"><div class="k">Gold 24K / g</div><div class="v">₹13,120</div><div class="up" style="font-weight:700;font-size:13px">▲ 0.4% today</div></a>
+    <a href="gold-silver.html"><div class="k">Silver / g</div><div class="v">₹162.38</div><div class="down" style="font-weight:700;font-size:13px">▼ 1.2% today</div></a>
   </div>
   <div class="snapnote">Snapshot · Fri 4 Dec 2026, 11:23 AM IST</div>
 
@@ -51,42 +50,25 @@
 
   <form class="hero-search" id="heroSearch">
     <div class="f"><div class="k"><select id="hsDest" aria-label="Go to section">
-      <option value="#stocks">Nifty 50 Stocks</option><option value="#metals">Gold &amp; Silver</option>
-      <option value="#bonds">Bonds</option><option value="#fd">Fixed Deposits</option>
-      <option value="#sip">SIP Planner</option><option value="#portfolio">My Portfolio</option>
+      <option value="stocks.html">Nifty 50 Stocks</option><option value="gold-silver.html">Gold &amp; Silver</option>
+      <option value="bonds.html">Bonds</option><option value="fd.html">Fixed Deposits</option>
+      <option value="sip.html">SIP Planner</option><option value="portfolio.html">My Portfolio</option>
     </select></div><div class="s">Choose where to go</div></div>
     <div class="f"><div class="k">₹<span id="hsAmtLbl">1,000</span> / month</div><div class="s">SIP amount — <input type="range" id="hsAmt" min="500" max="50000" step="500" value="1000" style="width:110px;vertical-align:middle" aria-label="SIP amount"></div></div>
     <div class="f"><div class="k"><span id="hsYrsLbl">30</span> years</div><div class="s">Duration — <input type="range" id="hsYrs" min="1" max="40" value="30" style="width:110px;vertical-align:middle" aria-label="SIP years"></div></div>
     <button class="go" type="submit" aria-label="Go">➤</button>
   </form>
 </header>
-
-<nav class="top" aria-label="Dashboard sections">
-  <span class="brand">My Dashboard</span>
+<nav class="top" id="top" aria-label="Dashboard sections">
+  <a href="index.html" class="brand" style="text-decoration:none;color:var(--ink)">Namma Stocks</a>
   <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu">☰ Menu</button>
-  <a href="#overview">Overview</a><a href="#stocks">Stocks</a><a href="#metals">Gold &amp; Silver</a>
-  <a href="#bonds">Bonds</a><a href="#fd">FD</a><a href="#ipos">IPOs</a><a href="#nifty">Nifty 50</a>
-  <a href="#sip">SIP</a><a href="#swp">SWP</a><a href="#portfolio">Portfolio</a><a href="#watchlist">Watchlist</a>
-  <a href="#news">News</a><a href="#fii">FII / DII</a><a href="#tax">Tax</a>
+  <a href="stocks.html">Stocks</a><a href="gold-silver.html">Gold & Silver</a><a href="bonds.html">Bonds</a><a href="fd.html">FD</a><a href="ipos.html">IPOs</a><a href="nifty.html">Nifty 50</a><a href="sip.html">SIP</a><a href="swp.html">SWP</a><a href="portfolio.html">Portfolio</a><a href="watchlist.html">Watchlist</a><a href="news.html">News</a><a href="tax.html">Tax</a>
   <div class="menu-panel" id="menuPanel" hidden>
-    <a href="#top">Home</a>
-    <a href="#stocks">Stocks</a>
-    <a href="#metals">Gold &amp; Silver</a>
-    <a href="#bonds">Bonds</a>
-    <a href="#fd">FD</a>
-    <a href="#ipos">IPOs</a>
-    <a href="#nifty">Nifty 50</a>
-    <a href="#sip">SIP</a>
-    <a href="#swp">SWP</a>
-    <a href="#portfolio">Portfolio</a>
-    <a href="#watchlist">Watchlist</a>
-    <a href="#news">News</a>
-    <a href="#tax">Tax</a>
+    <a href="index.html" class="on" aria-current="page">Home</a><a href="stocks.html">Stocks</a><a href="gold-silver.html">Gold & Silver</a><a href="bonds.html">Bonds</a><a href="fd.html">FD</a><a href="ipos.html">IPOs</a><a href="nifty.html">Nifty 50</a><a href="sip.html">SIP</a><a href="swp.html">SWP</a><a href="portfolio.html">Portfolio</a><a href="watchlist.html">Watchlist</a><a href="news.html">News</a><a href="tax.html">Tax</a>
   </div>
 </nav>
-
-<!-- OVERVIEW -->
-<section id="overview" data-page="home">
+<main id="main">
+<section id="overview">
   <div class="sec-head"><div><h2>Today at a glance</h2><p>Snapshot of Fri 4 Dec 2026, 11:23 AM IST — the five numbers to check first.</p></div><span class="pill">Market open · till 3:30 PM</span></div>
   <div class="grid g5">
     <div class="card"><div class="small">NIFTY 50</div><div class="big">26,178.70</div><div class="up" style="font-weight:700">▲ 83.45 (0.32%)</div></div>
@@ -101,293 +83,24 @@
     <div class="card"><div class="small">ETF CHECK</div><div style="font-weight:700;line-height:1.7">Nifty BeES ₹293.14 <span class="up">▲0.16%</span><br>Gold BeES ₹103.34 <span class="down">▼0.28%</span> · Silver BeES ₹145.76 <span class="down">▼2.41%</span></div></div>
   </div>
 </section>
-
-
-<!-- FEATURES -->
-<section id="features" data-page="home" aria-label="What is inside">
-  <div class="sec-head"><div><h2>Everything in one place</h2><p>Twelve tools, one calm page — no account, no sign-in, everything runs in your browser.</p></div></div>
+<section id="features" aria-label="What is inside">
+  <div class="sec-head"><div><h2>Everything in one place</h2><p>Twelve tools, one calm site — no account, no sign-in, everything runs in your browser. Pick one to open its own page.</p></div></div>
   <div class="grid features-grid">
-    <a class="card feature" href="#stocks"><b>📈 All Stocks</b><span>197 stocks — Nifty 50, Next 50 &amp; Midcap 100, with search, sort &amp; filters</span></a>
-    <a class="card feature" href="#metals"><b>🥇 Gold &amp; Silver</b><span>Per-gram 24K / 22K / silver + grams calculator</span></a>
-    <a class="card feature" href="#bonds"><b>🏛️ Bonds</b><span>G-Sec yields &amp; a bond returns calculator</span></a>
-    <a class="card feature" href="#fd"><b>🏦 Fixed Deposits</b><span>Bank FD rates &amp; maturity calculator</span></a>
-    <a class="card feature" href="#ipos"><b>🚀 IPOs</b><span>December 2026 IPO board with price bands</span></a>
-    <a class="card feature" href="#nifty"><b>📊 Nifty 50 Overview</b><span>Index path, day range &amp; sector movers</span></a>
-    <a class="card feature" href="#sip"><b>💰 SIP Planner</b><span>₹1,000/month × 30 years, with milestones</span></a>
-    <a class="card feature" href="#swp"><b>💸 SWP Planner</b><span>How long your lump sum lasts</span></a>
-    <a class="card feature" href="#portfolio"><b>💼 Portfolio</b><span>Add holdings (e.g. IOCL) — invested vs current value</span></a>
-    <a class="card feature" href="#watchlist"><b>🔔 Watchlist &amp; Alerts</b><span>Set a price target, check it instantly</span></a>
-    <a class="card feature" href="#news"><b>📰 News, FII / DII &amp; Dividends</b><span>Morning stories, flows &amp; high-yield calendar</span></a>
-    <a class="card feature" href="#tax"><b>🧾 Tax Summary</b><span>Short- vs long-term gains, estimated tax</span></a>
+    <a class="card feature" href="stocks.html"><b>📈 All Stocks</b><span>197 stocks — Nifty 50, Next 50 &amp; Midcap 100, with search, sort &amp; filters</span></a>
+    <a class="card feature" href="gold-silver.html"><b>🥇 Gold &amp; Silver</b><span>Per-gram 24K / 22K / silver + grams calculator</span></a>
+    <a class="card feature" href="bonds.html"><b>🏛️ Bonds</b><span>G-Sec yields &amp; a bond returns calculator</span></a>
+    <a class="card feature" href="fd.html"><b>🏦 Fixed Deposits</b><span>Bank FD rates &amp; maturity calculator</span></a>
+    <a class="card feature" href="ipos.html"><b>🚀 IPOs</b><span>December 2026 IPO board with price bands</span></a>
+    <a class="card feature" href="nifty.html"><b>📊 Nifty 50 Overview</b><span>Index path, day range &amp; sector movers</span></a>
+    <a class="card feature" href="sip.html"><b>💰 SIP Planner</b><span>₹1,000/month × 30 years, with milestones</span></a>
+    <a class="card feature" href="swp.html"><b>💸 SWP Planner</b><span>How long your lump sum lasts</span></a>
+    <a class="card feature" href="portfolio.html"><b>💼 Portfolio</b><span>Add holdings (e.g. IOCL) — invested vs current value</span></a>
+    <a class="card feature" href="watchlist.html"><b>🔔 Watchlist &amp; Alerts</b><span>Set a price target, check it instantly</span></a>
+    <a class="card feature" href="news.html"><b>📰 News, FII / DII &amp; Dividends</b><span>Morning stories, flows &amp; high-yield calendar</span></a>
+    <a class="card feature" href="tax.html"><b>🧾 Tax Summary</b><span>Short- vs long-term gains, estimated tax</span></a>
   </div>
 </section>
-
-<!-- STOCKS -->
-<section id="stocks" data-page="stocks">
-  <div class="sec-head"><div><h2>All Stocks — 197 stocks</h2><p>Nifty 50 snapshot, 4 Dec 2026, 11:23 AM IST; Nifty Next 50 &amp; Nifty Midcap 100 at their 3 Dec 2026 close. Search, filter or sort.</p></div></div>
-  <div class="card">
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
-      <input id="stockSearch" type="search" placeholder="Search stock or company…" style="flex:1 1 200px;width:auto" aria-label="Search stocks">
-      <button class="chipbtn on" data-filter="all">All</button>
-      <button class="chipbtn" data-filter="gainers">Gainers</button>
-      <button class="chipbtn" data-filter="losers">Losers</button>
-      <select id="stockSort" style="width:auto" aria-label="Sort stocks">
-        <option value="name">Sort: Name</option><option value="price-desc">Price: High → Low</option>
-        <option value="price-asc">Price: Low → High</option><option value="chg-desc">Change: High → Low</option>
-        <option value="div-desc">Dividend yield</option>
-      </select>
-    </div>
-    <div class="table-wrap"><table>
-      <thead><tr><th>Stock</th><th>Price ₹</th><th>Change</th><th>Div yield</th><th>Sector</th><th>30-day graph</th><th></th></tr></thead>
-      <tbody id="stockBody"></tbody>
-    </table></div>
-    <p class="small" id="stockCount" style="margin:10px 0 0"></p>
-  </div>
-
-  <div class="card" style="margin-top:14px" id="stockDetail">
-    <h3 style="font-family:'Gilda Display',serif;font-weight:400;font-size:22px;margin-bottom:4px" id="sdName">Reliance Industries</h3>
-    <div style="font-size:24px;font-weight:800" id="sdPrice">₹1,542.00</div>
-    <p class="small" style="margin:4px 0 0" id="sdMeta">RELIANCE · Energy · Div yield 0.6%</p>
-    <p class="small" style="margin:4px 0 10px" id="sdStats">30-day chart from snapshot data, ending at the 4 Dec 2026 price. Tap any stock row or its Graph button to change it.</p>
-    <div id="stockChart" role="img" aria-label="Selected stock 30-day price chart"></div>
-  </div>
-
-  <div class="card" style="margin-top:14px" id="screener">
-    <h3 style="font-family:'Gilda Display',serif;font-weight:400;font-size:22px;margin-bottom:4px">Stock Screener</h3>
-    <p class="small" style="margin-top:0">One-tap presets over the same snapshot (all 197 stocks).</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-      <button class="chipbtn" data-screen="low">Low price (under ₹500)</button>
-      <button class="chipbtn" data-screen="gain">Top gainers</button>
-      <button class="chipbtn" data-screen="div">High dividend (3%+)</button>
-      <button class="chipbtn" data-screen="clear">Clear</button>
-    </div>
-    <div id="screenOut" class="small">Pick a preset to see matching stocks.</div>
-  </div>
-</section>
-
-<!-- METALS -->
-<section id="metals" data-page="metals">
-  <div class="sec-head"><div><h2>Gold &amp; Silver — per gram</h2><p>India snapshot rates, 4 Dec 2026. Jewellery making charges and GST are extra.</p></div></div>
-  <div class="grid g3">
-    <div class="card"><div class="small">GOLD 24K · 1 GRAM</div><div class="big" style="color:var(--gold)">₹13,120</div>
-      <div class="small" style="line-height:1.9">8 g (1 sovereign) · <b>₹1,04,960</b><br>10 g · <b>₹1,31,200</b><br>100 g · <b>₹13,12,000</b></div></div>
-    <div class="card"><div class="small">GOLD 22K · 1 GRAM</div><div class="big" style="color:var(--gold)">₹12,018</div>
-      <div class="small" style="line-height:1.9">8 g (1 sovereign) · <b>₹96,144</b><br>10 g · <b>₹1,20,180</b><br>100 g · <b>₹12,01,800</b></div></div>
-    <div class="card"><div class="small">SILVER · 1 GRAM</div><div class="big" style="color:var(--silver)">₹162.38</div>
-      <div class="small" style="line-height:1.9">10 g · <b>₹1,624</b><br>100 g · <b>₹16,238</b><br>1 kg · <b>₹1,62,380</b></div></div>
-  </div>
-  <div class="card" style="margin-top:14px">
-    <h3 style="font-family:'Gilda Display',serif;font-weight:400;font-size:22px">Grams calculator</h3>
-    <div class="grid g3" style="margin-top:10px">
-      <div><label for="mType">Metal</label><select id="mType"><option value="13120">Gold 24K</option><option value="12018">Gold 22K</option><option value="10990">Gold 18K</option><option value="162.38">Silver</option></select></div>
-      <div><label for="mGrams">Grams</label><input id="mGrams" type="number" value="8" min="0" step="0.5"></div>
-      <div><label>Value</label><div class="out" id="mOut">₹1,04,960</div></div>
-    </div>
-  </div>
-  <div class="card" style="margin-top:14px">
-    <h3 style="font-family:'Gilda Display',serif;font-weight:400;font-size:22px">Gold 24K — last 30 days</h3>
-    <p class="small" style="margin:4px 0 10px">Per-gram price, ending at the 4 Dec 2026 snapshot of ₹13,120.</p>
-    <div id="goldChart" role="img" aria-label="Gold 24K 30-day price chart"></div>
-  </div>
-</section>
-
-<!-- BONDS -->
-<section id="bonds" data-page="bonds">
-  <div class="sec-head"><div><h2>Bonds</h2><p>Government and top-rated corporate bonds — snapshot yields, 4 Dec 2026.</p></div></div>
-  <div class="card"><div class="table-wrap"><table>
-    <thead><tr><th>Bond</th><th>Coupon</th><th>Yield</th><th>Maturity</th><th>Rating</th></tr></thead>
-    <tbody>
-      <tr><td><b>10Y G-Sec (GOI)</b></td><td>7.10%</td><td><b>7.23%</b></td><td>2035</td><td>Sovereign</td></tr>
-      <tr><td><b>5Y G-Sec (GOI)</b></td><td>6.85%</td><td><b>6.92%</b></td><td>2030</td><td>Sovereign</td></tr>
-      <tr><td><b>SDL — Tamil Nadu 10Y</b></td><td>—</td><td><b>7.45%</b></td><td>2035</td><td>State Govt</td></tr>
-      <tr><td><b>NHAI Bonds</b></td><td>7.40%</td><td><b>7.38%</b></td><td>2032</td><td>AAA</td></tr>
-      <tr><td><b>REC Ltd Bonds</b></td><td>7.35%</td><td><b>7.30%</b></td><td>2031</td><td>AAA</td></tr>
-    </tbody></table></div></div>
-  <div class="card" style="margin-top:14px">
-    <h3 style="font-family:'Gilda Display',serif;font-weight:400;font-size:22px">Bond returns calculator</h3>
-    <div class="grid g3" style="margin-top:10px">
-      <div><label for="bAmt">Amount invested ₹</label><input id="bAmt" type="number" value="100000" step="5000"></div>
-      <div><label for="bYield">Yield % / year</label><input id="bYield" type="number" value="7.23" step="0.05"></div>
-      <div><label for="bYrs">Years held</label><input id="bYrs" type="number" value="10" min="1" max="30"></div>
-    </div>
-    <p style="margin:14px 0 0">Interest earned <b id="bInt">₹72,300</b> · Maturity value <b id="bMat" class="out" style="font-size:24px">₹1,72,300</b> <span class="small">(simple coupon view — paid out yearly)</span></p>
-  </div>
-</section>
-
-<!-- FD -->
-<section id="fd" data-page="fd">
-  <div class="sec-head"><div><h2>Fixed Deposits</h2><p>1-year rates for the general public, snapshot 4 Dec 2026. Senior citizens usually get +0.50%.</p></div></div>
-  <div class="card"><div class="table-wrap"><table>
-    <thead><tr><th>Bank</th><th>1 Year</th><th>3 Years</th><th>5 Years</th></tr></thead>
-    <tbody>
-      <tr><td><b>Indian Bank</b></td><td><b>6.80%</b></td><td>6.70%</td><td>6.60%</td></tr>
-      <tr><td><b>HDFC Bank</b></td><td>6.60%</td><td>6.65%</td><td>6.55%</td></tr>
-      <tr><td><b>ICICI Bank</b></td><td>6.60%</td><td>6.65%</td><td>6.55%</td></tr>
-      <tr><td><b>SBI</b></td><td>6.40%</td><td>6.50%</td><td>6.45%</td></tr>
-      <tr><td><b>Post Office TD</b></td><td>6.90%</td><td>7.00%</td><td>7.50%</td></tr>
-    </tbody></table></div></div>
-  <div class="card" style="margin-top:14px">
-    <h3 style="font-family:'Gilda Display',serif;font-weight:400;font-size:22px">FD calculator</h3>
-    <div class="grid g3" style="margin-top:10px">
-      <div><label for="fAmt">Deposit ₹</label><input id="fAmt" type="number" value="100000" step="5000"></div>
-      <div><label for="fRate">Rate % / year</label><input id="fRate" type="number" value="6.8" step="0.05"></div>
-      <div><label for="fYrs">Years</label><input id="fYrs" type="number" value="3" min="1" max="15"></div>
-    </div>
-    <p style="margin:14px 0 0">Interest earned <b id="fInt">₹21,832</b> · Maturity value <b id="fMat" class="out" style="font-size:24px">₹1,21,832</b> <span class="small">(quarterly compounding)</span></p>
-  </div>
-</section>
-
-<!-- IPOs -->
-<section id="ipos" data-page="ipos">
-  <div class="sec-head"><div><h2>IPOs</h2><p>December 2026 snapshot board — check the RHP and your broker app before applying.</p></div></div>
-  <div class="card"><div class="table-wrap"><table>
-    <thead><tr><th>Company</th><th>Price band</th><th>Issue size</th><th>Status</th><th>Lot</th></tr></thead>
-    <tbody>
-      <tr><td><b>Meesho Ltd</b></td><td>₹102 – ₹110</td><td>₹5,421 Cr</td><td><span class="pill" style="color:var(--green)">Open</span></td><td>135 shares</td></tr>
-      <tr><td><b>Aequs Ltd</b></td><td>₹118 – ₹124</td><td>₹922 Cr</td><td><span class="pill" style="color:var(--green)">Open</span></td><td>120 shares</td></tr>
-      <tr><td><b>Vidya Wires Ltd</b></td><td>₹48 – ₹52</td><td>₹300 Cr</td><td><span class="pill">Upcoming</span></td><td>288 shares</td></tr>
-      <tr><td><b>Clean Max Enviro Energy</b></td><td>To be announced</td><td>₹5,200 Cr</td><td><span class="pill">DRHP filed</span></td><td>—</td></tr>
-    </tbody></table></div>
-  <p class="small">Grey-market premium (GMP) moves fast and is unofficial — never apply on GMP alone.</p></div>
-</section>
-
-<!-- NIFTY OVERVIEW -->
-<section id="nifty" data-page="nifty">
-  <div class="sec-head"><div><h2>Nifty 50 Overview</h2><p>Index snapshot and today's shape, 4 Dec 2026.</p></div><span class="pill">26,178.70 · ▲ 0.32%</span></div>
-  <div class="grid g2">
-    <div class="card">
-      <h3 style="font-family:'Gilda Display',serif;font-weight:400;font-size:20px;margin-bottom:8px">Today's path (9:15 AM – 11:23 AM)</h3>
-<div id="niftyChart" role="img" aria-label="Nifty intraday price chart"></div>
-      <div class="small" style="line-height:1.9">Day range <b>26,041 – 26,204</b> · 52-week range <b>21,744 – 26,326</b><br>Advances <b class="up">31</b> · Declines <b class="down">19</b> · P/E <b>22.4</b> · Dividend yield <b>1.3%</b></div>
-    </div>
-    <div class="card">
-      <h3 style="font-family:'Gilda Display',serif;font-weight:400;font-size:20px;margin-bottom:8px">What moved it today</h3>
-      <div class="bar-row"><span style="width:86px">IT</span><div class="bar-track"><div class="bar-fill" style="width:92%;background:var(--green)"></div></div><b class="up">+2.1%</b></div>
-      <div class="bar-row"><span style="width:86px">Banking</span><div class="bar-track"><div class="bar-fill" style="width:55%;background:var(--green)"></div></div><b class="up">+0.6%</b></div>
-      <div class="bar-row"><span style="width:86px">Energy</span><div class="bar-track"><div class="bar-fill" style="width:40%;background:var(--green)"></div></div><b class="up">+0.3%</b></div>
-      <div class="bar-row"><span style="width:86px">Auto</span><div class="bar-track"><div class="bar-fill" style="width:30%;background:var(--red)"></div></div><b class="down">−0.4%</b></div>
-      <div class="bar-row"><span style="width:86px">FMCG</span><div class="bar-track"><div class="bar-fill" style="width:22%;background:var(--red)"></div></div><b class="down">−0.2%</b></div>
-      <p class="small">IT led the morning after HCL Technologies and Tech Mahindra jumped; financials were mixed, with Shriram Finance the top drag.</p>
-    </div>
-  </div>
-</section>
-
-<!-- SIP -->
-<section id="sip" data-page="sip">
-  <div class="sec-head"><div><h2>SIP Calculator &amp; Tracker</h2><p>Monthly investing, compounded yearly for illustration. Mutual funds are market-linked — returns are not guaranteed.</p></div></div>
-  <div class="grid g2">
-    <div class="card">
-      <div><label for="sAmt">Monthly SIP ₹ <b id="sAmtLbl">1,000</b></label><input type="range" id="sAmt" min="500" max="100000" step="500" value="1000"></div>
-      <div style="margin-top:10px"><label for="sRet">Expected return % / year <b id="sRetLbl">12</b></label><input type="range" id="sRet" min="4" max="18" step="0.5" value="12"></div>
-      <div style="margin-top:10px"><label for="sYrs">Years <b id="sYrsLbl">30</b></label><input type="range" id="sYrs" min="1" max="40" value="30"></div>
-      <p style="margin:16px 0 0">You invest <b id="sInv">₹3,60,000</b><br>Growth <b class="up" id="sGain">₹26,39,741</b><br><span class="out" id="sFv">₹29,99,741</span></p>
-      <div id="sipChart" role="img" aria-label="SIP projected growth chart" style="margin-top:12px"></div>
-    </div>
-    <div class="card">
-      <h3 style="font-family:'Gilda Display',serif;font-weight:400;font-size:20px;margin-bottom:8px">My SIP tracker — UTI Nifty 50 Index Fund (Direct, Growth)</h3>
-      <div class="table-wrap"><table>
-        <thead><tr><th>Milestone</th><th>Invested</th><th>Value @12%</th></tr></thead>
-        <tbody id="sipTrack"></tbody>
-      </table></div>
-      <p class="small">Plan: ₹1,000/month for 30 years. The ₹1 crore mark at 12% needs roughly ₹10,000/month for 30 years, or a step-up SIP — increase the amount above to see your own path.</p>
-    </div>
-  </div>
-</section>
-
-<!-- SWP -->
-<section id="swp" data-page="swp">
-  <div class="sec-head"><div><h2>SWP Calculator</h2><p>Systematic withdrawals from a lump sum — see how long the money lasts.</p></div></div>
-  <div class="card">
-    <div class="grid g3">
-      <div><label for="wCorpus">Lump sum ₹</label><input id="wCorpus" type="number" value="1000000" step="50000"></div>
-      <div><label for="wMonthly">Monthly withdrawal ₹</label><input id="wMonthly" type="number" value="8000" step="500"></div>
-      <div><label for="wRet">Expected return % / year</label><input id="wRet" type="number" value="10" step="0.5"></div>
-    </div>
-    <p style="margin:16px 0 0" id="wOut"></p>
-    <div id="swpChart" role="img" aria-label="SWP corpus balance chart" style="margin-top:12px"></div>
-  </div>
-</section>
-
-<!-- PORTFOLIO -->
-<section id="portfolio" data-page="portfolio">
-  <div class="sec-head"><div><h2>Portfolio Holdings</h2><p>Add what you bought — quantity and buy price — and see invested vs current value at snapshot prices. Works in this page only; nothing is saved or sent anywhere.</p></div></div>
-  <div class="card">
-    <form id="holdForm" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));align-items:end">
-      <div><label for="hSym">Stock</label><select id="hSym"></select></div>
-      <div><label for="hQty">Quantity</label><input id="hQty" type="number" value="50" min="1"></div>
-      <div><label for="hBuy">Buy price ₹</label><input id="hBuy" type="number" value="150" step="0.05"></div>
-      <div><label for="hYears">Years held</label><input id="hYears" type="number" value="0.5" step="0.25" min="0"></div>
-      <button class="btn orange" type="submit">Add holding</button>
-    </form>
-    <div class="table-wrap" style="margin-top:14px"><table>
-      <thead><tr><th>Holding</th><th>Qty</th><th>Invested</th><th>Current value</th><th>Gain / Loss</th><th></th></tr></thead>
-      <tbody id="holdBody"><tr><td colspan="6" class="small" style="text-align:left">No holdings yet — try adding your IOCL shares above (snapshot price ₹164.85).</td></tr></tbody>
-    </table></div>
-    <div class="grid g3" style="margin-top:14px">
-      <div><div class="small">TOTAL INVESTED</div><div class="big" id="pInv">₹0</div></div>
-      <div><div class="small">CURRENT VALUE</div><div class="big" id="pVal">₹0</div></div>
-      <div><div class="small">OVERALL GAIN</div><div class="big" id="pGain">₹0</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- WATCHLIST + ALERTS -->
-<section id="watchlist" data-page="watchlist">
-  <div class="sec-head"><div><h2>Watchlist &amp; Price Alerts</h2><p>Set a target on any stock — the snapshot price is checked against it right here.</p></div></div>
-  <div class="card"><div class="table-wrap"><table>
-    <thead><tr><th>Stock</th><th>Snapshot ₹</th><th>Change</th><th>Your target ₹</th><th>Alert status</th></tr></thead>
-    <tbody id="watchBody"></tbody>
-  </table></div>
-  <p class="small">This static copy checks targets against the 4 Dec 2026 snapshot only — it cannot watch live prices after you close it.</p></div>
-</section>
-
-<!-- NEWS + FII/DII + DIVIDENDS -->
-<section id="news" data-page="news">
-  <div class="sec-head"><div><h2>Market News</h2><p>The morning's stories behind the numbers — Fri 4 Dec 2026.</p></div></div>
-  <div class="grid g2">
-    <article class="card news-card"><span class="tag">Markets</span><h3>IT stocks lead Nifty higher in morning trade</h3><p class="small">HCL Technologies jumped 3.59% and Tech Mahindra 2.94% by 11:23 AM, pulling the Nifty to 26,178.70 even as financials stayed mixed.</p></article>
-    <article class="card news-card"><span class="tag">Flows</span><h3>FIIs sell, DIIs absorb on 3 Dec</h3><p class="small">Foreign investors net sold ₹1,096 crore while domestic institutions net bought ₹18 crore in the previous session.</p></article>
-    <article class="card news-card"><span class="tag">Metals</span><h3>Gold holds firm, silver cools</h3><p class="small">24K gold stood at ₹13,120 per gram this morning while silver eased to ₹162.38 per gram; Silver BeES fell 2.41%.</p></article>
-    <article class="card news-card"><span class="tag">Your money</span><h3>FD rates: Post Office TD tops the 5-year chart</h3><p class="small">At 7.50% for five years, the Post Office Time Deposit beats the big banks' 6.45–6.60% in this snapshot — before tax and inflation, as always.</p></article>
-  </div>
-
-  <div class="grid g2" style="margin-top:14px">
-    <div class="card" id="fii">
-      <h3 style="font-family:'Gilda Display',serif;font-weight:400;font-size:20px;margin-bottom:8px">FII / DII — 3 Dec 2026 (₹ crore)</h3>
-      <div class="bar-row"><span style="width:44px">FII</span><div class="bar-track"><div class="bar-fill" style="width:88%;background:var(--red)"></div></div><b class="down">−1,096</b></div>
-      <div class="bar-row"><span style="width:44px">DII</span><div class="bar-track"><div class="bar-fill" style="width:6%;background:var(--green)"></div></div><b class="up">+18</b></div>
-      <p class="small">Net institutional flow for the previous session. Heavy FII selling with thin DII buying is why index moves stayed narrow.</p>
-    </div>
-    <div class="card">
-      <h3 style="font-family:'Gilda Display',serif;font-weight:400;font-size:20px;margin-bottom:8px">Dividend Calendar — high-yield watch</h3>
-      <div class="table-wrap"><table>
-        <thead><tr><th>Stock</th><th>Yield</th><th>Usual ex-date window</th></tr></thead>
-        <tbody>
-          <tr><td><b>Coal India</b></td><td>6.8%</td><td>Feb / Aug</td></tr>
-          <tr><td><b>ONGC</b></td><td>5.0%</td><td>Feb / Nov</td></tr>
-          <tr><td><b>HCL Technologies</b></td><td>3.8%</td><td>Quarterly</td></tr>
-          <tr><td><b>ITC</b></td><td>3.5%</td><td>May – Jun</td></tr>
-          <tr><td><b>Power Grid</b></td><td>3.3%</td><td>Nov / Feb</td></tr>
-          <tr><td><b>Indian Oil (IOC)</b></td><td>~7%</td><td>Aug</td></tr>
-        </tbody></table></div>
-      <p class="small">Windows are each company's usual pattern from past years — confirm the exact ex-date on the exchange announcement before buying for a dividend.</p>
-    </div>
-  </div>
-</section>
-
-<!-- TAX -->
-<section id="tax" data-page="tax">
-  <div class="sec-head"><div><h2>Tax Summary</h2><p>Equity capital-gains rules (India) applied to the holdings you add above.</p></div></div>
-  <div class="card">
-    <div class="grid g3">
-      <div><div class="small">SHORT-TERM GAINS (≤ 1 YEAR)</div><div class="big" id="tStcg">₹0</div><div class="small">Taxed at 20% → est. <b id="tStcgTax">₹0</b></div></div>
-      <div><div class="small">LONG-TERM GAINS (&gt; 1 YEAR)</div><div class="big" id="tLtcg">₹0</div><div class="small">12.5% above ₹1.25 lakh/yr → est. <b id="tLtcgTax">₹0</b></div></div>
-      <div><div class="small">ESTIMATED TOTAL TAX</div><div class="big" id="tTotal">₹0</div><div class="small">Estimate only — losses and your slab can change it.</div></div>
-    </div>
-    <p class="small" style="margin-bottom:0">Dividends are taxed at your income slab; FD and bond interest too. Add holdings in the Portfolio section and this summary updates itself.</p>
-  </div>
-</section>
-
+</main>
 <footer>
   <div class="footer-grid">
     <div>
@@ -397,8 +110,8 @@
     </div>
     <div>
       <b>Explore</b>
-      <p><a href="#stocks">All Stocks</a> · <a href="#metals">Gold &amp; Silver</a> · <a href="#bonds">Bonds</a> · <a href="#fd">FD</a><br>
-      <a href="#sip">SIP</a> · <a href="#swp">SWP</a> · <a href="#portfolio">Portfolio</a> · <a href="#watchlist">Watchlist</a> · <a href="#news">News</a></p>
+      <p><a href="stocks.html">All Stocks</a> · <a href="gold-silver.html">Gold &amp; Silver</a> · <a href="bonds.html">Bonds</a> · <a href="fd.html">FD</a><br>
+      <a href="sip.html">SIP</a> · <a href="swp.html">SWP</a> · <a href="portfolio.html">Portfolio</a> · <a href="watchlist.html">Watchlist</a> · <a href="news.html">News</a></p>
     </div>
     <div>
       <b>Good to know</b>
@@ -407,7 +120,6 @@
   </div>
   <p class="small" style="margin-top:18px">Made for personal reference · MIT License · <a href="README.md">README</a> · <a href="#top">Back to top ↑</a></p>
 </footer>
-
 <script src="js/data.js"></script>
 <script src="js/app.js"></script>
 <script src="js/charts.js"></script>

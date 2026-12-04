@@ -114,7 +114,8 @@ function showStockDetail(sym){
   if(el)renderInteractive(el,seriesFor(s[0],s[2]),s[3]>=0?"#178a4c":"#d63a4e",140,{labels:dateLabels(30,isAdded?3:4),valueFmt:fmtPrice});
 }
 
-/* STOCKS TABLE */
+/* STOCKS TABLE (stocks.html only) */
+if(document.getElementById("stockSearch")){
 var sFilter="all";
 function renderStocks(){
   var q=document.getElementById("stockSearch").value.toLowerCase();
@@ -146,6 +147,7 @@ document.querySelectorAll("[data-filter]").forEach(function(b){b.addEventListene
 });});
 renderStocks();
 showStockDetail("RELIANCE");
+}
 
 /* SCREENER */
 document.querySelectorAll("[data-screen]").forEach(function(b){b.addEventListener("click",function(){

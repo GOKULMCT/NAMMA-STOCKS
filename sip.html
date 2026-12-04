@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="SIP calculator and tracker — e.g. ₹1,000/month × 30 years. Mutual funds are market-linked.">
+<link rel="icon" href="data:,">
+<title>SIP Calculator & Tracker | Namma Stocks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&family=Gilda+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/hero.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to dashboard</a>
+<!-- Static snapshot of the Stocks Gold Silver Dashboard — Fri 4 Dec 2026, 11:23 AM IST. Prices do not update live; entries are not saved to a server. -->
+<nav class="top" id="top" aria-label="Dashboard sections">
+  <a href="index.html" class="brand" style="text-decoration:none;color:var(--ink)">Namma Stocks</a>
+  <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu">☰ Menu</button>
+  <a href="stocks.html">Stocks</a><a href="gold-silver.html">Gold & Silver</a><a href="bonds.html">Bonds</a><a href="fd.html">FD</a><a href="ipos.html">IPOs</a><a href="nifty.html">Nifty 50</a><a href="sip.html" class="on" aria-current="page">SIP</a><a href="swp.html">SWP</a><a href="portfolio.html">Portfolio</a><a href="watchlist.html">Watchlist</a><a href="news.html">News</a><a href="tax.html">Tax</a>
+  <div class="menu-panel" id="menuPanel" hidden>
+    <a href="index.html">Home</a><a href="stocks.html">Stocks</a><a href="gold-silver.html">Gold & Silver</a><a href="bonds.html">Bonds</a><a href="fd.html">FD</a><a href="ipos.html">IPOs</a><a href="nifty.html">Nifty 50</a><a href="sip.html" class="on" aria-current="page">SIP</a><a href="swp.html">SWP</a><a href="portfolio.html">Portfolio</a><a href="watchlist.html">Watchlist</a><a href="news.html">News</a><a href="tax.html">Tax</a>
+  </div>
+</nav>
+<main id="main">
+<section id="sip">
+  <div class="sec-head"><div><h2>SIP Calculator &amp; Tracker</h2><p>Monthly investing, compounded yearly for illustration. Mutual funds are market-linked — returns are not guaranteed.</p></div></div>
+  <div class="grid g2">
+    <div class="card">
+      <div><label for="sAmt">Monthly SIP ₹ <b id="sAmtLbl">1,000</b></label><input type="range" id="sAmt" min="500" max="100000" step="500" value="1000"></div>
+      <div style="margin-top:10px"><label for="sRet">Expected return % / year <b id="sRetLbl">12</b></label><input type="range" id="sRet" min="4" max="18" step="0.5" value="12"></div>
+      <div style="margin-top:10px"><label for="sYrs">Years <b id="sYrsLbl">30</b></label><input type="range" id="sYrs" min="1" max="40" value="30"></div>
+      <p style="margin:16px 0 0">You invest <b id="sInv">₹3,60,000</b><br>Growth <b class="up" id="sGain">₹26,39,741</b><br><span class="out" id="sFv">₹29,99,741</span></p>
+      <div id="sipChart" role="img" aria-label="SIP projected growth chart" style="margin-top:12px"></div>
+    </div>
+    <div class="card">
+      <h3 style="font-family:'Gilda Display',serif;font-weight:400;font-size:20px;margin-bottom:8px">My SIP tracker — UTI Nifty 50 Index Fund (Direct, Growth)</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Milestone</th><th>Invested</th><th>Value @12%</th></tr></thead>
+        <tbody id="sipTrack"></tbody>
+      </table></div>
+      <p class="small">Plan: ₹1,000/month for 30 years. The ₹1 crore mark at 12% needs roughly ₹10,000/month for 30 years, or a step-up SIP — increase the amount above to see your own path.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="footer-grid">
+    <div>
+      <b>Stocks · Gold · Silver Dashboard</b>
+      <p>Nifty 50, gold, silver, bonds and FD — every number that matters, in one calm place.</p>
+      <p class="small">Snapshot: Fri 4 Dec 2026, 11:23 AM IST · Prices are fixed in this file and do not update live.</p>
+    </div>
+    <div>
+      <b>Explore</b>
+      <p><a href="stocks.html">All Stocks</a> · <a href="gold-silver.html">Gold &amp; Silver</a> · <a href="bonds.html">Bonds</a> · <a href="fd.html">FD</a><br>
+      <a href="sip.html">SIP</a> · <a href="swp.html">SWP</a> · <a href="portfolio.html">Portfolio</a> · <a href="watchlist.html">Watchlist</a> · <a href="news.html">News</a></p>
+    </div>
+    <div>
+      <b>Good to know</b>
+      <p class="small">Calculators run in your browser for illustration only. This page does not fetch live data, save your entries, or place orders. Verify prices on NSE / your broker before investing. Mutual funds are market-linked — returns are not guaranteed.</p>
+    </div>
+  </div>
+  <p class="small" style="margin-top:18px">Made for personal reference · MIT License · <a href="README.md">README</a> · <a href="#top">Back to top ↑</a></p>
+</footer>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/portfolio.js"></script>
+</body>
+</html>

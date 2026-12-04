@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Add what you bought — quantity and buy price — invested vs current value at snapshot prices.">
+<link rel="icon" href="data:,">
+<title>Portfolio Holdings | Namma Stocks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&family=Gilda+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/hero.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to dashboard</a>
+<!-- Static snapshot of the Stocks Gold Silver Dashboard — Fri 4 Dec 2026, 11:23 AM IST. Prices do not update live; entries are not saved to a server. -->
+<nav class="top" id="top" aria-label="Dashboard sections">
+  <a href="index.html" class="brand" style="text-decoration:none;color:var(--ink)">Namma Stocks</a>
+  <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu">☰ Menu</button>
+  <a href="stocks.html">Stocks</a><a href="gold-silver.html">Gold & Silver</a><a href="bonds.html">Bonds</a><a href="fd.html">FD</a><a href="ipos.html">IPOs</a><a href="nifty.html">Nifty 50</a><a href="sip.html">SIP</a><a href="swp.html">SWP</a><a href="portfolio.html" class="on" aria-current="page">Portfolio</a><a href="watchlist.html">Watchlist</a><a href="news.html">News</a><a href="tax.html">Tax</a>
+  <div class="menu-panel" id="menuPanel" hidden>
+    <a href="index.html">Home</a><a href="stocks.html">Stocks</a><a href="gold-silver.html">Gold & Silver</a><a href="bonds.html">Bonds</a><a href="fd.html">FD</a><a href="ipos.html">IPOs</a><a href="nifty.html">Nifty 50</a><a href="sip.html">SIP</a><a href="swp.html">SWP</a><a href="portfolio.html" class="on" aria-current="page">Portfolio</a><a href="watchlist.html">Watchlist</a><a href="news.html">News</a><a href="tax.html">Tax</a>
+  </div>
+</nav>
+<main id="main">
+<section id="portfolio">
+  <div class="sec-head"><div><h2>Portfolio Holdings</h2><p>Add what you bought — quantity and buy price — and see invested vs current value at snapshot prices. Works in this page only; nothing is saved or sent anywhere.</p></div></div>
+  <div class="card">
+    <form id="holdForm" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));align-items:end">
+      <div><label for="hSym">Stock</label><select id="hSym"></select></div>
+      <div><label for="hQty">Quantity</label><input id="hQty" type="number" value="50" min="1"></div>
+      <div><label for="hBuy">Buy price ₹</label><input id="hBuy" type="number" value="150" step="0.05"></div>
+      <div><label for="hYears">Years held</label><input id="hYears" type="number" value="0.5" step="0.25" min="0"></div>
+      <button class="btn orange" type="submit">Add holding</button>
+    </form>
+    <div class="table-wrap" style="margin-top:14px"><table>
+      <thead><tr><th>Holding</th><th>Qty</th><th>Invested</th><th>Current value</th><th>Gain / Loss</th><th></th></tr></thead>
+      <tbody id="holdBody"><tr><td colspan="6" class="small" style="text-align:left">No holdings yet — try adding your IOCL shares above (snapshot price ₹164.85).</td></tr></tbody>
+    </table></div>
+    <div class="grid g3" style="margin-top:14px">
+      <div><div class="small">TOTAL INVESTED</div><div class="big" id="pInv">₹0</div></div>
+      <div><div class="small">CURRENT VALUE</div><div class="big" id="pVal">₹0</div></div>
+      <div><div class="small">OVERALL GAIN</div><div class="big" id="pGain">₹0</div></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="footer-grid">
+    <div>
+      <b>Stocks · Gold · Silver Dashboard</b>
+      <p>Nifty 50, gold, silver, bonds and FD — every number that matters, in one calm place.</p>
+      <p class="small">Snapshot: Fri 4 Dec 2026, 11:23 AM IST · Prices are fixed in this file and do not update live.</p>
+    </div>
+    <div>
+      <b>Explore</b>
+      <p><a href="stocks.html">All Stocks</a> · <a href="gold-silver.html">Gold &amp; Silver</a> · <a href="bonds.html">Bonds</a> · <a href="fd.html">FD</a><br>
+      <a href="sip.html">SIP</a> · <a href="swp.html">SWP</a> · <a href="portfolio.html">Portfolio</a> · <a href="watchlist.html">Watchlist</a> · <a href="news.html">News</a></p>
+    </div>
+    <div>
+      <b>Good to know</b>
+      <p class="small">Calculators run in your browser for illustration only. This page does not fetch live data, save your entries, or place orders. Verify prices on NSE / your broker before investing. Mutual funds are market-linked — returns are not guaranteed.</p>
+    </div>
+  </div>
+  <p class="small" style="margin-top:18px">Made for personal reference · MIT License · <a href="README.md">README</a> · <a href="#top">Back to top ↑</a></p>
+</footer>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/portfolio.js"></script>
+</body>
+</html>
