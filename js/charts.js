@@ -65,7 +65,7 @@ function showStockDetail(sym){
   el.style.display = "block";
   document.getElementById("sdName").textContent = s[0] + " — " + s[1];
   document.getElementById("sdPrice").innerHTML = "₹" + s[2].toLocaleString("en-IN",{minimumFractionDigits:2}) +
-    " <span class='"+(s[3]>=0?"up":"down")+"' style='font-weight:700'>" + (s[3]>=0?"▲ ":"▼ ") + Math.abs(s[3]).toFixed(2) + "% today</span>";
+    " <span class='"+(s[3]>=0?"up":"down")+"' style='font-weight:700'>" + (s[3]>=0?"+ ":"- ") + Math.abs(s[3]).toFixed(2) + "% today</span>";
   document.getElementById("sdMeta").textContent = "Sector: " + s[5] + " · Dividend yield: " + s[4].toFixed(1) + "% · Snapshot 4 Dec 2026, 11:23 AM IST";
   document.getElementById("sdStats").innerHTML =
     "<span>30-day low <b>₹" + st.low.toLocaleString("en-IN") + "</b></span>" +
@@ -92,7 +92,7 @@ function renderStocks(){
   document.getElementById("stockBody").innerHTML=rows.map(function(s){
     return "<tr data-sym='"+s[0]+"' style='cursor:pointer'><td><b>"+s[0]+"</b><br><span class='small'>"+s[1]+"</span></td>" +
     "<td>"+s[2].toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})+"</td>" +
-    "<td class='"+(s[3]>=0?"up":"down")+"' style='font-weight:700'>"+(s[3]>=0?"▲ ":"▼ ")+Math.abs(s[3]).toFixed(2)+"%</td>" +
+    "<td class='"+(s[3]>=0?"up":"down")+"' style='font-weight:700'>"+(s[3]>=0?"+ ":"- ")+Math.abs(s[3]).toFixed(2)+"%</td>" +
     "<td>"+s[4].toFixed(1)+"%</td><td>"+s[5]+"</td>" +
     "<td>"+sparkline(seriesFor(s[0],30))+"</td>" +
     "<td><button class='chipbtn' data-graph='"+s[0]+"'>Graph</button> <button class='chipbtn' data-watch='"+s[0]+"'>+ Watch</button></td></tr>";
@@ -105,7 +105,7 @@ function renderStocks(){
     });
   });
   document.querySelectorAll("[data-graph]").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();showStockDetail(b.dataset.graph);});});
-  document.querySelectorAll("[data-watch]").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();addWatch(b.dataset.watch);b.textContent="✓ Watching";});});
+  document.querySelectorAll("[data-watch]").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();addWatch(b.dataset.watch);b.textContent="Watching";});});
 }
 document.getElementById("stockSearch").addEventListener("input",renderStocks);
 document.getElementById("stockSort").addEventListener("change",renderStocks);
@@ -179,3 +179,7 @@ function drawSwpChart(){
   for(var m=0; m<=120 && bal>0; m++){ pts.push(Math.max(0, Math.round(bal))); bal = bal*(1+r) - w; }
   el.innerHTML = svgChart(pts, {color:"#e07b1f", label:"SWP corpus remaining"});
 }
+
+/* Draw SIP / SWP charts on load (elements now exist in the page) */
+drawSipChart();
+drawSwpChart();
