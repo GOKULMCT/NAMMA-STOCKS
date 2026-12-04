@@ -15,22 +15,85 @@ function seriesFor(sym,price){
   }
   return pts;
 }
-function lineSVG(pts,color,h){
+function lineSVG(pts,color,h,opts){
   h=h||120;
   var w=320,mn=Math.min.apply(null,pts),mx=Math.max.apply(null,pts),rg=(mx-mn)||1;
   var xy=pts.map(function(v,i){
     return (i/(pts.length-1)*w).toFixed(1)+","+(h-8-((v-mn)/rg)*(h-20)).toFixed(1);
   });
   var area=xy.join(" ")+" "+w+","+(h-4)+" 0,"+(h-4);
-  return '<svg viewBox="0 0 '+w+' '+h+'" width="100%" preserveAspectRatio="none" style="display:block;height:'+h+'px">'
+  var svg='<svg viewBox="0 0 '+w+' '+h+'" width="100%" preserveAspectRatio="none" style="display:block;height:'+h+'px">'
     +'<polygon points="'+area+'" fill="'+color+'" opacity="0.12"/>'
     +'<polyline points="'+xy.join(" ")+'" fill="none" stroke="'+color+'" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>'
-    +'<circle cx="'+w+'" cy="'+(h-8-((pts[pts.length-1]-mn)/rg)*(h-20)).toFixed(1)+'" r="4" fill="'+color+'"/>'
-    +'</svg>';
+    +'<circle cx="'+w+'" cy="'+(h-8-((pts[pts.length-1]-mn)/rg)*(h-20)).toFixed(1)+'" r="4" fill="'+color+'"/>';
+  if(opts&&opts.interactive){
+    svg+='<line class="ch-line" x1="0" y1="4" x2="0" y2="'+(h-4)+'" stroke="#666" stroke-width="1.5" stroke-dasharray="4 3" style="display:none"/>'
+      +'<circle class="ch-dot" cx="0" cy="0" r="5" fill="'+color+'" stroke="#fff" stroke-width="2" style="display:none"/>'
+      +'<rect class="ch-hit" x="0" y="0" width="'+w+'" height="'+h+'" fill="transparent"/>';
+  }
+  return svg+'</svg>';
 }
 function sparkSVG(sym,price){
   var pts=seriesFor(sym,price),up=pts[29]>=pts[0];
   return lineSVG(pts,up?"#178a4c":"#d63a4e",30).replace('height:30px','height:30px;min-width:70px');
+}
+
+/* --- INTERACTIVE charts: touch/mouse tooltip + crosshair + dot --- */
+function fmtPrice(v){return "₹"+v.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtWhole(v){return "₹"+Math.round(v).toLocaleString("en-IN");}
+var MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+/* 30 date labels ending at the 4 Dec 2026 snapshot, e.g. "5 Nov" … "4 Dec 2026" */
+function dateLabels(n){
+  var labels=[],end=new Date(2026,11,4);
+  for(var i=n-1;i>=0;i--){
+    var d=new Date(end); d.setDate(end.getDate()-i);
+    labels.push(d.getDate()+" "+MONTHS[d.getMonth()]+(i===0?" 2026":""));
+  }
+  return labels;
+}
+/* Renders an interactive chart into el: tooltip with label + exact value,
+   crosshair line and dot at the touched/hovered point. Works with touch
+   (touchstart/touchmove) and mouse (mousemove/pointermove). */
+function renderInteractive(el,pts,color,h,opts){
+  if(!el)return;
+  var labels=(opts&&opts.labels)||[];
+  var valueFmt=(opts&&opts.valueFmt)||fmtPrice;
+  el.innerHTML='<div class="chart-wrap">'+lineSVG(pts,color,h,{interactive:true})
+    +'<div class="chart-tip" style="display:none"></div></div>'
+    +((opts&&opts.caption)||'');
+  var wrap=el.querySelector(".chart-wrap");
+  var line=wrap.querySelector(".ch-line");
+  var dot=wrap.querySelector(".ch-dot");
+  var tip=wrap.querySelector(".chart-tip");
+  var w=320,mn=Math.min.apply(null,pts),mx=Math.max.apply(null,pts),rg=(mx-mn)||1;
+  function yFor(v){return h-8-((v-mn)/rg)*(h-20);}
+  function showTip(e){
+    var cx=(e&&e.clientX!=null)?e.clientX:null;
+    if(cx==null&&e&&e.touches&&e.touches[0])cx=e.touches[0].clientX;
+    if(cx==null)return;
+    var r=wrap.getBoundingClientRect();
+    var width=(r&&r.width)||0, x=cx-((r&&r.left)||0);
+    if(width<=0){ if(e.offsetX!=null){x=e.offsetX;} width=320; }
+    var idx=Math.max(0,Math.min(pts.length-1,Math.round(x/width*(pts.length-1))));
+    var px=(idx/(pts.length-1)*w).toFixed(1), py=yFor(pts[idx]).toFixed(1);
+    line.setAttribute("x1",px); line.setAttribute("x2",px); line.style.display="block";
+    dot.setAttribute("cx",px); dot.setAttribute("cy",py); dot.style.display="block";
+    var label=labels[idx]||("Point "+(idx+1));
+    tip.innerHTML="<b>"+label+"</b><br>"+valueFmt(pts[idx]);
+    var pct=idx/(pts.length-1)*100;
+    tip.style.display="block";
+    if(pct<14){tip.style.left="2%";tip.style.transform="translateX(0)";}
+    else if(pct>86){tip.style.left="98%";tip.style.transform="translateX(-100%)";}
+    else{tip.style.left=pct+"%";tip.style.transform="translateX(-50%)";}
+  }
+  function hideTip(){line.style.display="none";dot.style.display="none";tip.style.display="none";}
+  wrap.addEventListener("pointermove",showTip);
+  wrap.addEventListener("pointerdown",showTip);
+  wrap.addEventListener("mousemove",showTip);
+  wrap.addEventListener("touchstart",showTip,{passive:true});
+  wrap.addEventListener("touchmove",showTip,{passive:true});
+  wrap.addEventListener("pointerleave",hideTip);
+  wrap.addEventListener("mouseleave",hideTip);
 }
 
 /* --- stock detail --- */
@@ -42,9 +105,9 @@ function showStockDetail(sym){
     +"  ("+(s[3]>=0?"+":"")+s[3].toFixed(2)+"%)";
   document.getElementById("sdMeta").textContent=s[0]+" · "+s[5]+" · Div yield "+s[4].toFixed(1)+"%";
   document.getElementById("sdStats").textContent="30-day chart from snapshot data, ending at the 4 Dec 2026 price of ₹"
-    +s[2].toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})+". Tap any stock row or its Graph button to change it.";
+    +s[2].toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})+". Tap any stock row or its Graph button to change it. Touch or drag on the chart to see the exact price for any day.";
   var el=document.getElementById("stockChart");
-  if(el)el.innerHTML=lineSVG(seriesFor(s[0],s[2]),s[3]>=0?"#178a4c":"#d63a4e",140);
+  if(el)renderInteractive(el,seriesFor(s[0],s[2]),s[3]>=0?"#178a4c":"#d63a4e",140,{labels:dateLabels(30),valueFmt:fmtPrice});
 }
 
 /* STOCKS TABLE */
@@ -94,15 +157,17 @@ document.querySelectorAll("[data-screen]").forEach(function(b){b.addEventListene
 function drawNiftyChart(){
   var el=document.getElementById("niftyChart"); if(!el)return;
   var pts=[26095,26110,26102,26130,26118,26145,26160,26152,26179];
-  el.innerHTML=lineSVG(pts,"#178a4c",120)
-    +'<div class="small" style="margin-top:6px">Open 26,095 · Now 26,178.70 · Day range 26,041 – 26,204</div>';
+  var times=["9:15 AM","9:35 AM","9:55 AM","10:15 AM","10:35 AM","10:55 AM","11:05 AM","11:15 AM","11:23 AM"];
+  renderInteractive(el,pts,"#178a4c",120,{labels:times,valueFmt:fmtPrice,
+    caption:'<div class="small" style="margin-top:6px">Open 26,095 · Now 26,178.70 · Day range 26,041 – 26,204 · Touch or hover the chart to inspect a time.</div>'});
 }
 drawNiftyChart();
 
 /* GOLD CHART — 30-day per-gram series ending at ₹13,120 */
 function drawGoldChart(){
   var el=document.getElementById("goldChart"); if(!el)return;
-  el.innerHTML=lineSVG(seriesFor("GOLD24K",13120),"#b8860b",120);
+  renderInteractive(el,seriesFor("GOLD24K",13120),"#b8860b",120,{labels:dateLabels(30),valueFmt:fmtPrice,
+    caption:'<div class="small" style="margin-top:6px">Touch or hover the chart to see the exact per-gram price.</div>'});
 }
 drawGoldChart();
 
@@ -111,11 +176,12 @@ function drawSipChart(){
   var el=document.getElementById("sipChart"); if(!el||typeof sipFV!=="function")return;
   var a=+document.getElementById("sAmt").value||1000,
       r=+document.getElementById("sRet").value||12,
-      y=+document.getElementById("sYrs").value||30, pts=[];
-  for(var yr=0;yr<=y;yr+=Math.max(1,Math.round(y/12)))pts.push(sipFV(a,r,yr));
-  if(pts[pts.length-1]!==sipFV(a,r,y))pts.push(sipFV(a,r,y));
-  el.innerHTML=lineSVG(pts,"#178a4c",120)
-    +'<div class="small" style="margin-top:6px">Projected value grows from ₹0 to '+fmt(sipFV(a,r,y))+' over '+y+' years at '+r+'%.</div>';
+      y=+document.getElementById("sYrs").value||30, pts=[], yrs=[];
+  for(var yr=0;yr<=y;yr+=Math.max(1,Math.round(y/12))){pts.push(sipFV(a,r,yr));yrs.push(yr);}
+  if(pts[pts.length-1]!==sipFV(a,r,y)){pts.push(sipFV(a,r,y));yrs.push(y);}
+  var labels=yrs.map(function(v){return "Year "+v;});
+  renderInteractive(el,pts,"#178a4c",120,{labels:labels,valueFmt:fmtWhole,
+    caption:'<div class="small" style="margin-top:6px">Projected value grows from ₹0 to '+fmt(sipFV(a,r,y))+' over '+y+' years at '+r+'%. Touch or hover the chart to inspect a year.</div>'});
 }
 drawSipChart();
 ["sAmt","sRet","sYrs"].forEach(function(id){var n=document.getElementById(id);if(n)n.addEventListener("input",drawSipChart);});
@@ -127,11 +193,12 @@ function drawSwpChart(){
       w=+document.getElementById("wMonthly").value||0,
       r=(+document.getElementById("wRet").value||0)/1200, bal=c, pts=[c], i=0;
   while(bal>0&&i<600){bal=bal*(1+r)-w;pts.push(Math.max(0,bal));i++;}
-  var step=Math.max(1,Math.floor(pts.length/30)), sampled=[];
-  for(var j=0;j<pts.length;j+=step)sampled.push(pts[j]);
-  if(sampled[sampled.length-1]!==pts[pts.length-1])sampled.push(pts[pts.length-1]);
-  el.innerHTML=lineSVG(sampled,"#e07b1f",120)
-    +'<div class="small" style="margin-top:6px">Corpus balance falls from '+fmt(c)+' to ₹0 over about '+i+' months at '+fmt(w)+' / month.</div>';
+  var step=Math.max(1,Math.floor(pts.length/30)), sampled=[], months=[];
+  for(var j=0;j<pts.length;j+=step){sampled.push(pts[j]);months.push(j);}
+  if(sampled[sampled.length-1]!==pts[pts.length-1]){sampled.push(pts[pts.length-1]);months.push(pts.length-1);}
+  var labels=months.map(function(m){return "Month "+m;});
+  renderInteractive(el,sampled,"#e07b1f",120,{labels:labels,valueFmt:fmtWhole,
+    caption:'<div class="small" style="margin-top:6px">Corpus balance falls from '+fmt(c)+' to ₹0 over about '+i+' months at '+fmt(w)+' / month. Touch or hover the chart to inspect a month.</div>'});
 }
 drawSwpChart();
 ["wCorpus","wMonthly","wRet"].forEach(function(id){var n=document.getElementById(id);if(n)n.addEventListener("input",drawSwpChart);});
