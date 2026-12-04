@@ -17,7 +17,7 @@ document.getElementById("heroSearch").addEventListener("submit",function(e){
   e.preventDefault();
   var dest=document.getElementById("hsDest").value;
   if(dest==="#sip"){var s=document.getElementById("sAmt");s.value=hsAmt.value;document.getElementById("sYrs").value=hsYrs.value;sipCalc();}
-  var _d=document.querySelector(dest);if(_d&&_d.scrollIntoView)_d.scrollIntoView({behavior:"smooth"});
+  showPage(HREF_PAGE[dest]||"home");
 });
 
 /* METALS CALC */
@@ -62,7 +62,33 @@ function swpCalc(){
 }
 ["wCorpus","wMonthly","wRet"].forEach(function(id){document.getElementById(id).addEventListener("input",swpCalc);}); swpCalc();
 
-/* MENU — ☰ button opens the section menu; tap a section to jump to it */
+/* PAGE ROUTER — Home shows ONLY hero + "Today at a glance" + feature cards.
+   A Menu / card / link choice shows ONLY that section (hero hidden too).
+   The sticky nav with the ☰ Menu button stays visible on every page. */
+var PAGES=["home","stocks","metals","bonds","fd","ipos","nifty","sip","swp","portfolio","watchlist","news","tax"];
+var HREF_PAGE={"#top":"home","#overview":"home","#stocks":"stocks","#metals":"metals","#bonds":"bonds","#fd":"fd","#ipos":"ipos","#nifty":"nifty","#sip":"sip","#swp":"swp","#portfolio":"portfolio","#watchlist":"watchlist","#news":"news","#fii":"news","#tax":"tax"};
+function showPage(key){
+  if(PAGES.indexOf(key)<0)key="home";
+  document.querySelectorAll("[data-page]").forEach(function(el){
+    el.classList.toggle("page-hidden",el.getAttribute("data-page")!==key);
+  });
+  /* redraw the charts of the section just shown (they were hidden until now) */
+  if(key==="nifty"&&typeof drawNiftyChart==="function")drawNiftyChart();
+  if(key==="metals"&&typeof drawGoldChart==="function")drawGoldChart();
+  if(key==="sip"&&typeof drawSipChart==="function")drawSipChart();
+  if(key==="swp"&&typeof drawSwpChart==="function")drawSwpChart();
+  if(typeof window!=="undefined"&&window.scrollTo){try{window.scrollTo(0,0);}catch(_e){}}
+}
+document.addEventListener("click",function(e){
+  var a=e.target&&e.target.closest?e.target.closest('a[href^="#"]'):null;
+  if(!a)return;
+  var key=HREF_PAGE[a.getAttribute("href")];
+  if(!key)return;
+  e.preventDefault();
+  showPage(key);
+});
+
+/* MENU — ☰ button opens the section menu; tap a section to show only it */
 (function(){
   var btn=document.getElementById("menuBtn"), panel=document.getElementById("menuPanel");
   if(!btn||!panel)return;
@@ -70,12 +96,9 @@ function swpCalc(){
   function openMenu(){panel.hidden=false;btn.setAttribute("aria-expanded","true");}
   btn.addEventListener("click",function(e){e.stopPropagation();panel.hidden?openMenu():closeMenu();});
   panel.querySelectorAll("a").forEach(function(a){
-    a.addEventListener("click",function(){
-      closeMenu();
-      var t=document.querySelector(a.getAttribute("href"));
-      if(t&&t.scrollIntoView)t.scrollIntoView({behavior:"smooth"});
-    });
+    a.addEventListener("click",function(){closeMenu();});
   });
-  document.addEventListener("click",function(e){if(!panel.hidden&&!panel.contains(e.target))closeMenu();});
+  document.addEventListener("click",function(e){if(!panel.hidden&&!panel.contains(e.target)&&e.target!==btn)closeMenu();});
   document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenu();});
+  showPage("home");
 })();

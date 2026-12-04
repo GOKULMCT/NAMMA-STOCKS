@@ -18,7 +18,7 @@
 <!-- Static snapshot of the Stocks Gold Silver Dashboard — Fri 4 Dec 2026, 11:23 AM IST. Prices do not update live; entries are not saved to a server. -->
 
 <!-- HERO -->
-<header class="hero" id="top">
+<header class="hero" id="top" data-page="home">
   <div class="slide active" data-slide="0">
     <img src="assets/images/hero-market.webp" alt="Mumbai skyline and sea link at sunset with a rising market line">
     <div class="hero-title">Welcome to your market</div>
@@ -86,7 +86,7 @@
 </nav>
 
 <!-- OVERVIEW -->
-<section id="overview">
+<section id="overview" data-page="home">
   <div class="sec-head"><div><h2>Today at a glance</h2><p>Snapshot of Fri 4 Dec 2026, 11:23 AM IST — the five numbers to check first.</p></div><span class="pill">Market open · till 3:30 PM</span></div>
   <div class="grid g5">
     <div class="card"><div class="small">NIFTY 50</div><div class="big">26,178.70</div><div class="up" style="font-weight:700">▲ 83.45 (0.32%)</div></div>
@@ -104,7 +104,7 @@
 
 
 <!-- FEATURES -->
-<section id="features" aria-label="What is inside">
+<section id="features" data-page="home" aria-label="What is inside">
   <div class="sec-head"><div><h2>Everything in one place</h2><p>Twelve tools, one calm page — no account, no sign-in, everything runs in your browser.</p></div></div>
   <div class="grid features-grid">
     <a class="card feature" href="#stocks"><b>📈 All Stocks</b><span>All 50 Nifty 50 stocks with search, sort &amp; filters</span></a>
@@ -123,7 +123,7 @@
 </section>
 
 <!-- STOCKS -->
-<section id="stocks">
+<section id="stocks" data-page="stocks">
   <div class="sec-head"><div><h2>All Stocks — Nifty 50</h2><p>Snapshot prices, 4 Dec 2026, 11:23 AM IST. Search, filter or sort.</p></div></div>
   <div class="card">
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
@@ -166,7 +166,7 @@
 </section>
 
 <!-- METALS -->
-<section id="metals">
+<section id="metals" data-page="metals">
   <div class="sec-head"><div><h2>Gold &amp; Silver — per gram</h2><p>India snapshot rates, 4 Dec 2026. Jewellery making charges and GST are extra.</p></div></div>
   <div class="grid g3">
     <div class="card"><div class="small">GOLD 24K · 1 GRAM</div><div class="big" style="color:var(--gold)">₹13,120</div>
@@ -184,8 +184,6 @@
       <div><label>Value</label><div class="out" id="mOut">₹1,04,960</div></div>
     </div>
   </div>
-</section>
-
   <div class="card" style="margin-top:14px">
     <h3 style="font-family:'Gilda Display',serif;font-weight:400;font-size:22px">Gold 24K — last 30 days</h3>
     <p class="small" style="margin:4px 0 10px">Per-gram price, ending at the 4 Dec 2026 snapshot of ₹13,120.</p>
@@ -194,7 +192,7 @@
 </section>
 
 <!-- BONDS -->
-<section id="bonds">
+<section id="bonds" data-page="bonds">
   <div class="sec-head"><div><h2>Bonds</h2><p>Government and top-rated corporate bonds — snapshot yields, 4 Dec 2026.</p></div></div>
   <div class="card"><div class="table-wrap"><table>
     <thead><tr><th>Bond</th><th>Coupon</th><th>Yield</th><th>Maturity</th><th>Rating</th></tr></thead>
@@ -217,7 +215,7 @@
 </section>
 
 <!-- FD -->
-<section id="fd">
+<section id="fd" data-page="fd">
   <div class="sec-head"><div><h2>Fixed Deposits</h2><p>1-year rates for the general public, snapshot 4 Dec 2026. Senior citizens usually get +0.50%.</p></div></div>
   <div class="card"><div class="table-wrap"><table>
     <thead><tr><th>Bank</th><th>1 Year</th><th>3 Years</th><th>5 Years</th></tr></thead>
@@ -240,7 +238,7 @@
 </section>
 
 <!-- IPOs -->
-<section id="ipos">
+<section id="ipos" data-page="ipos">
   <div class="sec-head"><div><h2>IPOs</h2><p>December 2026 snapshot board — check the RHP and your broker app before applying.</p></div></div>
   <div class="card"><div class="table-wrap"><table>
     <thead><tr><th>Company</th><th>Price band</th><th>Issue size</th><th>Status</th><th>Lot</th></tr></thead>
@@ -254,7 +252,7 @@
 </section>
 
 <!-- NIFTY OVERVIEW -->
-<section id="nifty">
+<section id="nifty" data-page="nifty">
   <div class="sec-head"><div><h2>Nifty 50 Overview</h2><p>Index snapshot and today's shape, 4 Dec 2026.</p></div><span class="pill">26,178.70 · ▲ 0.32%</span></div>
   <div class="grid g2">
     <div class="card">
@@ -275,7 +273,7 @@
 </section>
 
 <!-- SIP -->
-<section id="sip">
+<section id="sip" data-page="sip">
   <div class="sec-head"><div><h2>SIP Calculator &amp; Tracker</h2><p>Monthly investing, compounded yearly for illustration. Mutual funds are market-linked — returns are not guaranteed.</p></div></div>
   <div class="grid g2">
     <div class="card">
@@ -297,7 +295,7 @@
 </section>
 
 <!-- SWP -->
-<section id="swp">
+<section id="swp" data-page="swp">
   <div class="sec-head"><div><h2>SWP Calculator</h2><p>Systematic withdrawals from a lump sum — see how long the money lasts.</p></div></div>
   <div class="card">
     <div class="grid g3">
@@ -311,7 +309,7 @@
 </section>
 
 <!-- PORTFOLIO -->
-<section id="portfolio">
+<section id="portfolio" data-page="portfolio">
   <div class="sec-head"><div><h2>Portfolio Holdings</h2><p>Add what you bought — quantity and buy price — and see invested vs current value at snapshot prices. Works in this page only; nothing is saved or sent anywhere.</p></div></div>
   <div class="card">
     <form id="holdForm" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));align-items:end">
@@ -334,7 +332,7 @@
 </section>
 
 <!-- WATCHLIST + ALERTS -->
-<section id="watchlist">
+<section id="watchlist" data-page="watchlist">
   <div class="sec-head"><div><h2>Watchlist &amp; Price Alerts</h2><p>Set a target on any stock — the snapshot price is checked against it right here.</p></div></div>
   <div class="card"><div class="table-wrap"><table>
     <thead><tr><th>Stock</th><th>Snapshot ₹</th><th>Change</th><th>Your target ₹</th><th>Alert status</th></tr></thead>
@@ -344,7 +342,7 @@
 </section>
 
 <!-- NEWS + FII/DII + DIVIDENDS -->
-<section id="news">
+<section id="news" data-page="news">
   <div class="sec-head"><div><h2>Market News</h2><p>The morning's stories behind the numbers — Fri 4 Dec 2026.</p></div></div>
   <div class="grid g2">
     <article class="card news-card"><span class="tag">Markets</span><h3>IT stocks lead Nifty higher in morning trade</h3><p class="small">HCL Technologies jumped 3.59% and Tech Mahindra 2.94% by 11:23 AM, pulling the Nifty to 26,178.70 even as financials stayed mixed.</p></article>
@@ -378,7 +376,7 @@
 </section>
 
 <!-- TAX -->
-<section id="tax">
+<section id="tax" data-page="tax">
   <div class="sec-head"><div><h2>Tax Summary</h2><p>Equity capital-gains rules (India) applied to the holdings you add above.</p></div></div>
   <div class="card">
     <div class="grid g3">
