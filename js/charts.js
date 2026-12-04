@@ -43,8 +43,8 @@ function fmtPrice(v){return "₹"+v.toLocaleString("en-IN",{minimumFractionDigit
 function fmtWhole(v){return "₹"+Math.round(v).toLocaleString("en-IN");}
 var MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 /* 30 date labels ending at the 4 Dec 2026 snapshot, e.g. "5 Nov" … "4 Dec 2026" */
-function dateLabels(n){
-  var labels=[],end=new Date(2026,11,4);
+function dateLabels(n,endDay){
+  var labels=[],end=new Date(2026,11,endDay||4);
   for(var i=n-1;i>=0;i--){
     var d=new Date(end); d.setDate(end.getDate()-i);
     labels.push(d.getDate()+" "+MONTHS[d.getMonth()]+(i===0?" 2026":""));
@@ -104,10 +104,14 @@ function showStockDetail(sym){
   document.getElementById("sdPrice").textContent="₹"+s[2].toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})
     +"  ("+(s[3]>=0?"+":"")+s[3].toFixed(2)+"%)";
   document.getElementById("sdMeta").textContent=s[0]+" · "+s[5]+" · Div yield "+s[4].toFixed(1)+"%";
-  document.getElementById("sdStats").textContent="30-day chart from snapshot data, ending at the 4 Dec 2026 price of ₹"
+  document.getElementById("sdStats").textContent="30-day chart from snapshot data, ending at the snapshot price of ₹"
     +s[2].toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})+". Tap any stock row or its Graph button to change it. Touch or drag on the chart to see the exact price for any day.";
   var el=document.getElementById("stockChart");
-  if(el)renderInteractive(el,seriesFor(s[0],s[2]),s[3]>=0?"#178a4c":"#d63a4e",140,{labels:dateLabels(30),valueFmt:fmtPrice});
+  /* Next 50 / Midcap 100 prices are the 3 Dec 2026 close, so their last label is 3 Dec, not 4 Dec */
+  var isAdded=false;
+  if(typeof NEXT50!=="undefined")for(var k=0;k<NEXT50.length;k++)if(NEXT50[k][0]===sym)isAdded=true;
+  if(typeof MIDCAP100!=="undefined")for(var k=0;k<MIDCAP100.length;k++)if(MIDCAP100[k][0]===sym)isAdded=true;
+  if(el)renderInteractive(el,seriesFor(s[0],s[2]),s[3]>=0?"#178a4c":"#d63a4e",140,{labels:dateLabels(30,isAdded?3:4),valueFmt:fmtPrice});
 }
 
 /* STOCKS TABLE */
@@ -115,7 +119,7 @@ var sFilter="all";
 function renderStocks(){
   var q=document.getElementById("stockSearch").value.toLowerCase();
   var sort=document.getElementById("stockSort").value;
-  var rows=STOCKS.filter(function(s){
+  var rows=ALL.filter(function(s){
     if(q && (s[0]+" "+s[1]).toLowerCase().indexOf(q)<0)return false;
     if(sFilter==="gainers")return s[3]>0; if(sFilter==="losers")return s[3]<0; return true;
   });
@@ -127,7 +131,7 @@ function renderStocks(){
   document.getElementById("stockBody").innerHTML=rows.map(function(s){
     return "<tr data-sym='"+s[0]+"' style='cursor:pointer'><td><b>"+s[0]+"</b><br><span class='small'>"+s[1]+"</span></td><td>"+s[2].toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})+"</td><td class='"+(s[3]>=0?"up":"down")+"' style='font-weight:700'>"+(s[3]>=0?"▲ ":"▼ ")+Math.abs(s[3]).toFixed(2)+"%</td><td>"+s[4].toFixed(1)+"%</td><td>"+s[5]+"</td><td>"+sparkSVG(s[0],s[2])+"</td><td><button class='chipbtn' data-graph='"+s[0]+"'>Graph</button> <button class='chipbtn' data-watch='"+s[0]+"'>+ Watch</button></td></tr>";
   }).join("");
-  document.getElementById("stockCount").textContent="Showing "+rows.length+" of 50 Nifty stocks.";
+  document.getElementById("stockCount").textContent="Showing "+rows.length+" of "+ALL.length+" stocks — Nifty 50 (4 Dec 2026, 11:23 AM IST) + Nifty Next 50 & Nifty Midcap 100 (3 Dec 2026 close). Day change 0.00% for Next 50 / Midcap 100 stocks: their 3 Dec close change was not verified per stock.";
   document.querySelectorAll("#stockBody tr").forEach(function(tr){
     tr.addEventListener("click",function(){showStockDetail(tr.dataset.sym);var _sd=document.getElementById("stockDetail");if(_sd&&_sd.scrollIntoView)_sd.scrollIntoView({behavior:"smooth",block:"nearest"});});
   });
@@ -146,9 +150,9 @@ showStockDetail("RELIANCE");
 /* SCREENER */
 document.querySelectorAll("[data-screen]").forEach(function(b){b.addEventListener("click",function(){
   var mode=b.dataset.screen,out=document.getElementById("screenOut"),list=[];
-  if(mode==="low")list=STOCKS.filter(function(s){return s[2]<500;});
-  else if(mode==="gain")list=STOCKS.slice().sort(function(a,b){return b[3]-a[3];}).slice(0,5);
-  else if(mode==="div")list=STOCKS.filter(function(s){return s[4]>=3;});
+  if(mode==="low")list=ALL.filter(function(s){return s[2]<500;});
+  else if(mode==="gain")list=ALL.slice().sort(function(a,b){return b[3]-a[3];}).slice(0,5);
+  else if(mode==="div")list=ALL.filter(function(s){return s[4]>=3;});
   if(!list.length){out.textContent="Pick a preset to see matching stocks.";return;}
   out.innerHTML=list.map(function(s){return "<span class='pill' style='margin:0 6px 6px 0'>"+s[0]+" · ₹"+s[2].toLocaleString("en-IN")+" · "+(s[3]>=0?"+":"")+s[3].toFixed(2)+"% · Div "+s[4].toFixed(1)+"%</span>";}).join("");
 });});

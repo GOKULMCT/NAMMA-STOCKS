@@ -1,6 +1,6 @@
 # Stocks · Gold · Silver Dashboard
 
-A neat, clean, single-page dashboard for Indian markets — **Nifty 50 stocks, gold & silver per gram, bonds, FD, IPOs, SIP, SWP, portfolio, watchlist, news, FII/DII, dividends and tax summary** — in one calm place. No account, no sign-in, no build step.
+A neat, clean, single-page dashboard for Indian markets — **197 Indian stocks (Nifty 50 + Nifty Next 50 + Nifty Midcap 100), gold & silver per gram, bonds, FD, IPOs, SIP, SWP, portfolio, watchlist, news, FII/DII, dividends and tax summary** — in one calm place. No account, no sign-in, no build step.
 
 > **Snapshot:** all prices in this repo are a **static snapshot of Fri 4 Dec 2026, 11:23 AM IST**. This copy does **not** fetch live data and does **not** save your entries to a server. See [Data sources & limitations](#data-sources--limitations).
 
@@ -18,7 +18,7 @@ Open `index.html` and you get:
 |---|---|
 | **Today at a glance** | Nifty 50, Gold 24K/g, Silver/g, 10-yr G-Sec yield, best FD rate |
 | **Everything in one place** | 12 feature cards linking to every tool on the page |
-| **All Stocks — Nifty 50** | All 50 stocks, search / sort / gainers-losers filter + stock screener |
+| **All Stocks — 197 stocks** | 197 stocks (Nifty 50 + Next 50 + Midcap 100), search / sort / gainers-losers filter + stock screener |
 | **Gold & Silver** | Per-gram 24K, 22K, silver + grams calculator (8 g / 10 g / 1 kg) |
 | **Bonds** | G-Sec yields + bond returns calculator |
 | **Fixed Deposits** | Bank FD rate table + maturity calculator (quarterly compounding) |
@@ -71,7 +71,7 @@ stocks-gold-silver-dashboard/
 │   ├── style.css       # Nav, calculators, features, footer, mobile
 │   └── hero.css        # Hero slides, clouds, live block, rail, search bar
 ├── js/
-│   ├── data.js         # Snapshot data: 50 Nifty stocks + IOC
+│   ├── data.js         # Snapshot data: 50 Nifty stocks + IOC + 47 Nifty Next 50 + 99 Nifty Midcap 100 = 197 stocks
 │   ├── app.js          # Hero, planner, metal / bond / FD / SIP / SWP calculators
 │   ├── charts.js       # All-stocks table + stock screener
 │   └── portfolio.js    # Portfolio, tax summary, watchlist & price alerts
@@ -87,7 +87,7 @@ stocks-gold-silver-dashboard/
 
 ## Data sources & limitations
 
-- **Prices:** snapshot of Fri 4 Dec 2026, 11:23 AM IST, fixed in `js/data.js` and in the page text (Nifty 50: 26,178.70; Gold 24K: ₹13,120/g; Silver: ₹162.38/g; 10-yr G-Sec: 7.23%).
+- **Prices:** Nifty 50 snapshot of Fri 4 Dec 2026, 11:23 AM IST; Nifty Next 50 and Nifty Midcap 100 at their 3 Dec 2026 close (sources: sphpnp.com / NSE Indices and ansaar.in / NSE index file). Day change is shown as 0.00% for Next 50 / Midcap 100 stocks because their 3 Dec close change was not verified per stock; dividend yield is shown as 0% for them for the same reason. Fixed in `js/data.js` (Nifty 50: 26,178.70; Gold 24K: ₹13,120/g; Silver: ₹162.38/g; 10-yr G-Sec: 7.23%).
 - **FII/DII:** 3 Dec 2026 — FII net sold ₹1,096 Cr, DII net bought ₹18 Cr.
 - **FD / bond rates:** snapshot rates from bank / government-bond listings on 4 Dec 2026; senior citizens usually get +0.50% on FDs.
 - **What this copy cannot do:** fetch live prices, watch prices after you close it, save portfolio/watchlist entries to a server, or place orders. Entries live only in the open browser tab. Calculators are illustrations, not advice.
