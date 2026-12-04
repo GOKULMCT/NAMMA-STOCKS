@@ -1,6 +1,6 @@
 # Stocks · Gold · Silver Dashboard
 
-A neat, clean dashboard for Indian markets — Home page first, with a Menu — **Nifty 50 stocks, gold & silver per gram, bonds, FD, IPOs, SIP, SWP, portfolio, watchlist, news, FII/DII, dividends and tax summary** — in one calm place. No account, no sign-in, no build step.
+A neat, clean, single-page dashboard for Indian markets — **Nifty 50 stocks, gold & silver per gram, bonds, FD, IPOs, SIP, SWP, portfolio, watchlist, news, FII/DII, dividends and tax summary** — in one calm place. No account, no sign-in, no build step.
 
 > **Snapshot:** all prices in this repo are a **static snapshot of Fri 4 Dec 2026, 11:23 AM IST**. This copy does **not** fetch live data and does **not** save your entries to a server. See [Data sources & limitations](#data-sources--limitations).
 
@@ -10,7 +10,7 @@ A neat, clean dashboard for Indian markets — Home page first, with a Menu — 
 
 ## What it is
 
-A personal-reference dashboard with one clean hero (no images, no slides), a Menu that opens one section at a time, and the full finance dashboard underneath. No emojis, no external images, no CDN libraries — every chart is drawn locally from the snapshot data.
+A personal-reference dashboard, built in the Krung Travel cinematic style — a three-slide hero (market / gold & silver / steady growth), drifting clouds, a thumbnail rail and a planner bar — with the full finance dashboard underneath.
 
 Open `index.html` and you get:
 
@@ -72,11 +72,12 @@ stocks-gold-silver-dashboard/
 │   └── hero.css        # Hero slides, clouds, live block, rail, search bar
 ├── js/
 │   ├── data.js         # Snapshot data: 50 Nifty stocks + IOC
-│   ├── app.js          # Menu navigation, planner, metal / bond / FD / SIP / SWP calculators
-│   ├── charts.js       # All-stocks table, stock detail chart + stock screener
+│   ├── app.js          # Hero, planner, metal / bond / FD / SIP / SWP calculators
+│   ├── charts.js       # All-stocks table + stock screener
 │   └── portfolio.js    # Portfolio, tax summary, watchlist & price alerts
 ├── assets/
-│   └── icons/          # (add your icons here — the site itself uses no images)
+│   ├── images/         # hero-market.webp, hero-gold.webp, hero-growth.webp
+│   └── icons/          # (add your icons here)
 ├── README.md
 ├── CONTRIBUTING.md
 ├── LICENSE             # MIT

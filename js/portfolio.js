@@ -10,14 +10,14 @@ function renderHolds(){
   if(!holds.length){tb.innerHTML="<tr><td colspan='6' class='small' style='text-align:left'>No holdings yet — try adding your IOCL shares above (snapshot price ₹164.85).</td></tr>";}
   else tb.innerHTML=holds.map(function(h,i){
     var inv=h.qty*h.buy,val=h.qty*h.price,g=val-inv;
-    return "<tr><td><b>"+h.sym+"</b></td><td>"+h.qty+"</td><td>"+fmt(inv)+"</td><td>"+fmt(val)+"</td><td class='"+(g>=0?"up":"down")+"' style='font-weight:700'>"+(g>=0?"+":"-")+fmt(Math.abs(g)).slice(0)+" ("+(inv?((g/inv)*100).toFixed(1):0)+"%)</td><td><button class='chipbtn' data-del='"+i+"'>Remove</button></td></tr>";
+    return "<tr><td><b>"+h.sym+"</b></td><td>"+h.qty+"</td><td>"+fmt(inv)+"</td><td>"+fmt(val)+"</td><td class='"+(g>=0?"up":"down")+"' style='font-weight:700'>"+(g>=0?"+":"−")+fmt(Math.abs(g)).slice(0)+" ("+(inv?((g/inv)*100).toFixed(1):0)+"%)</td><td><button class='chipbtn' data-del='"+i+"'>Remove</button></td></tr>";
   }).join("");
   document.querySelectorAll("[data-del]").forEach(function(b){b.addEventListener("click",function(){holds.splice(+b.dataset.del,1);renderHolds();});});
   var inv=0,val=0,st=0,lt=0;
   holds.forEach(function(h){var i2=h.qty*h.buy,v=h.qty*h.price,g=v-i2;inv+=i2;val+=v;if(h.years>1)lt+=Math.max(g,0);else st+=Math.max(g,0);});
   document.getElementById("pInv").textContent=fmt(inv);
   document.getElementById("pVal").textContent=fmt(val);
-  var pg=document.getElementById("pGain"); pg.textContent=(val-inv>=0?"+":"-")+fmt(Math.abs(val-inv)); pg.className="big "+(val-inv>=0?"up":"down");
+  var pg=document.getElementById("pGain"); pg.textContent=(val-inv>=0?"+":"−")+fmt(Math.abs(val-inv)); pg.className="big "+(val-inv>=0?"up":"down");
   var stTax=st*0.20, ltTax=Math.max(lt-125000,0)*0.125;
   document.getElementById("tStcg").textContent=fmt(st); document.getElementById("tStcgTax").textContent=fmt(stTax);
   document.getElementById("tLtcg").textContent=fmt(lt); document.getElementById("tLtcgTax").textContent=fmt(ltTax);
@@ -36,14 +36,14 @@ var watch=["IOC","RELIANCE","HCLTECH","COALINDIA"];
 function renderWatch(){
   document.getElementById("watchBody").innerHTML=watch.map(function(sym){
     var s=null; for(var i=0;i<ALL.length;i++)if(ALL[i][0]===sym)s=ALL[i];
-    return "<tr><td><b>"+s[0]+"</b><br><span class='small'>"+s[1]+"</span></td><td>"+s[2].toLocaleString("en-IN",{minimumFractionDigits:2})+"</td><td class='"+(s[3]>=0?"up":"down")+"' style='font-weight:700'>"+(s[3]>=0?"+ ":"- ")+Math.abs(s[3]).toFixed(2)+"%</td><td><input type='number' step='0.05' placeholder='Set target' data-target='"+sym+"' style='width:120px'></td><td data-status='"+sym+"' class='small'>No target set</td></tr>";
+    return "<tr><td><b>"+s[0]+"</b><br><span class='small'>"+s[1]+"</span></td><td>"+s[2].toLocaleString("en-IN",{minimumFractionDigits:2})+"</td><td class='"+(s[3]>=0?"up":"down")+"' style='font-weight:700'>"+(s[3]>=0?"▲ ":"▼ ")+Math.abs(s[3]).toFixed(2)+"%</td><td><input type='number' step='0.05' placeholder='Set target' data-target='"+sym+"' style='width:120px'></td><td data-status='"+sym+"' class='small'>No target set</td></tr>";
   }).join("");
   document.querySelectorAll("[data-target]").forEach(function(inp){inp.addEventListener("input",function(){
     var sym=inp.dataset.target,t=+inp.value,p=priceOf(sym),cell=document.querySelector("[data-status='"+sym+"']");
     if(!t){cell.textContent="No target set";return;}
-    if(p>=t){cell.innerHTML="<b class='up'>At / above target</b> — snapshot ₹"+p.toLocaleString("en-IN")+" vs your ₹"+t.toLocaleString("en-IN");}
-    else{cell.innerHTML="<b class='down'>Below target</b> — "+(((t-p)/t)*100).toFixed(1)+"% away";}
+    if(p>=t){cell.innerHTML="<b class='up'>● At / above target</b> — snapshot ₹"+p.toLocaleString("en-IN")+" vs your ₹"+t.toLocaleString("en-IN");}
+    else{cell.innerHTML="<b class='down'>● Below target</b> — "+(((t-p)/t)*100).toFixed(1)+"% away";}
   });});
 }
-function addWatch(sym){if(watch.indexOf(sym)<0){watch.push(sym);renderWatch();}if(typeof showPage==="function") showPage("watchlist");}
+function addWatch(sym){if(watch.indexOf(sym)<0){watch.push(sym);renderWatch();}document.getElementById("watchlist").scrollIntoView({behavior:"smooth"});}
 renderWatch();

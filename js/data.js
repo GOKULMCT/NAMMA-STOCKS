@@ -29,28 +29,3 @@ var EXTRA=[["IOC","Indian Oil Corp (IOCL)",164.85,0.44,7.0,"Energy"]];
 var ALL=STOCKS.concat(EXTRA);
 function fmt(n){return "₹"+Math.round(n).toLocaleString("en-IN");}
 function priceOf(sym){for(var i=0;i<ALL.length;i++)if(ALL[i][0]===sym)return ALL[i][2];return 0;}
-
-/* --- Deterministic snapshot series (30 points, ending at the snapshot price) ---
-   The static site has no live feed, so each stock gets a fixed 30-day series
-   generated from its own symbol + snapshot price + day change. Same input always
-   gives the same chart, and the last point is exactly the snapshot price. */
-function hashSeed(str){var h=2166136261;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
-function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
-function seriesFor(sym,n){
-  n=n||30;
-  var s=null;for(var i=0;i<ALL.length;i++)if(ALL[i][0]===sym)s=ALL[i];
-  if(!s)return [];
-  var price=s[2],chg=s[3],rnd=mulberry32(hashSeed(sym));
-  var start=price/(1+chg/100*0.9); /* approx price 30 days ago, from the day move */
-  var pts=[],v=start;
-  for(var j=0;j<n;j++){
-    var t=j/(n-1);
-    var trend=start+(price-start)*t;
-    var wobble=(rnd()-0.5)*price*0.012;
-    v=trend+wobble;
-    if(j===n-1)v=price;
-    pts.push(Math.max(1,Math.round(v*100)/100));
-  }
-  return pts;
-}
-function seriesStats(pts){var hi=pts[0],lo=pts[0];for(var i=1;i<pts.length;i++){if(pts[i]>hi)hi=pts[i];if(pts[i]<lo)lo=pts[i];}return{high:hi,low:lo,first:pts[0],last:pts[pts.length-1]};}
