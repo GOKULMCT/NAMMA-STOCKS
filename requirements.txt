@@ -1,0 +1,15 @@
+# requirements.txt — Stocks Gold Silver Dashboard
+#
+# This is a STATIC website (plain HTML + CSS + JavaScript).
+# It has NO Python dependencies and NO build step.
+#
+# This file exists only because it was asked for, so the
+# project is complete for a GitHub upload. Nothing in it
+# needs to be installed.
+#
+# To run the site locally, use Python's built-in server
+# (no package required):
+#     python3 -m http.server 8000
+# Then open http://localhost:8000
+#
+# (Intentionally empty — no packages to install.)

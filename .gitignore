@@ -1,0 +1,19 @@
+# OS / editor files
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.swp
+*~
+
+# Dependencies (none needed — this is a static site,
+# but ignore these if anyone adds tooling later)
+node_modules/
+venv/
+__pycache__/
+.pytest_cache/
+
+# Build / deploy artefacts
+dist/
+build/
+*.zip
