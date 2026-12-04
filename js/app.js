@@ -17,7 +17,7 @@ document.getElementById("heroSearch").addEventListener("submit",function(e){
   e.preventDefault();
   var dest=document.getElementById("hsDest").value;
   if(dest==="#sip"){var s=document.getElementById("sAmt");s.value=hsAmt.value;document.getElementById("sYrs").value=hsYrs.value;sipCalc();}
-  document.querySelector(dest).scrollIntoView({behavior:"smooth"});
+  var _d=document.querySelector(dest);if(_d&&_d.scrollIntoView)_d.scrollIntoView({behavior:"smooth"});
 });
 
 /* METALS CALC */
@@ -61,3 +61,21 @@ function swpCalc(){
   else out.innerHTML="The corpus lasts about <b>"+Math.floor(months/12)+" years "+(months%12)+" months</b> ("+months+" withdrawals of "+fmt(w)+"). Total withdrawn: <b>"+fmt(w*months)+"</b>.";
 }
 ["wCorpus","wMonthly","wRet"].forEach(function(id){document.getElementById(id).addEventListener("input",swpCalc);}); swpCalc();
+
+/* MENU — ☰ button opens the section menu; tap a section to jump to it */
+(function(){
+  var btn=document.getElementById("menuBtn"), panel=document.getElementById("menuPanel");
+  if(!btn||!panel)return;
+  function closeMenu(){panel.hidden=true;btn.setAttribute("aria-expanded","false");}
+  function openMenu(){panel.hidden=false;btn.setAttribute("aria-expanded","true");}
+  btn.addEventListener("click",function(e){e.stopPropagation();panel.hidden?openMenu():closeMenu();});
+  panel.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click",function(){
+      closeMenu();
+      var t=document.querySelector(a.getAttribute("href"));
+      if(t&&t.scrollIntoView)t.scrollIntoView({behavior:"smooth"});
+    });
+  });
+  document.addEventListener("click",function(e){if(!panel.hidden&&!panel.contains(e.target))closeMenu();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenu();});
+})();
